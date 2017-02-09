@@ -3,7 +3,7 @@
 Gen2以外の個人のPCでも動作可能であり、linux以外でもWindows((インストーラ形式のものはGtk+ライブラリを同梱していますので特に何も必要ではありません。))やMacOSX((XquartzなどのX環境を使用するか、Gtk+OSXなどのNativeなGtk+ライブラリを使用してコンパイルする必要がある。))などで動作させることができます。
 
 
-* ダウンロード [#k5d86be1]
+== ダウンロード ==
 - 最新版ソースはgithubからもダウンロードできます。
  % git clone https://github.com/chimari/hskymon.git
 - source code (UNIX/Windows共通) -- [[ver-2.8.10-20170201:http://hds.skr.jp/hskymon/hskymon-2.8.10-20170201.tar.gz]]
