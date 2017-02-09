@@ -1,4 +1,4 @@
-![](http://hds.skr.jp/wiki/index.php?plugin=attach&refer=hskymon&openfile=hskymon_Main_Menu.png)
+![](http://hds.skcr.jp/wiki/index.php?plugin=attach&refer=hskymon&openfile=hskymon_Main_Menu.png)
 ''hskymon''はGen2用のスカイモニタープログラムです。~
 開発はlinux (ubuntu) で、Gtk+2(2.8以降。ステータスサーバーと通信する場合はxmlrpc-cも)を使用しています。~
 Gen2以外の個人のPCでも動作可能であり、linux以外でもWindows((インストーラ形式のものはGtk+ライブラリを同梱していますので特に何も必要ではありません。))やMacOSX((XquartzなどのX環境を使用するか、Gtk+OSXなどのNativeなGtk+ライブラリを使用してコンパイルする必要がある。))などで動作させることができます。
