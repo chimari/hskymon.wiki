@@ -1,4 +1,4 @@
-# hskymon
+# hskymon - Sky Monitor for SUBARU Telescope
 
 __hskymon__ is a telescope monitoring software for
 SUBARU Telescope. It can be useful for actual observation and
@@ -7,84 +7,101 @@ It is developed on a linux (ubuntu) system with Gtk+2.8 or later (and
 xmlrpc-c if you connect to the Gen2 status server).  
 You can use it on your PCs -- any UNIX, Microsoft Windows (binary with installer is available), and maybe MacOSX.
 
-#  Download [#a1aa4e3e]
-*  You can downlod the latest version via github.
-```
-% git clone https://github.com/chimari/hskymon.git
-```
+#  Download
+*  You can downlod the latest version via github.  
+    ```
+    % git clone https://github.com/chimari/hskymon.git
+    ```
 *  source code (common for UNIX/Windows) -- [ver-2.8.10-20170201](http://hds.skr.jp/hskymon/hskymon-2.8.10-20170201.tar.gz)
 *  Windws 32bit ver. (maybe OK also in 64bit OS. WinXP or later / This version cannot connect  to the Gen2 status server.) with installer -- [ver2.8.10](http://hds.skr.jp/hskymon/hskymon-2.8.10-win32-installer-en.EXE)
-*  Windws 64bit ver. (If you've installed the 32bit ver. hskymon, please uninstall it  prior to the installation. / This version cannot connect  to the Gen2 status server.) with installer -- [ver2.8.10](http://hds.skr.jp/hskymon/hskymon-2.8.10-win64-installer-en.EXE)
-#br
+*  Windws 64bit ver. (If you've installed the 32bit ver. hskymon, please uninstall it  prior to the installation. / This version cannot connect  to the Gen2 status server.) with installer -- [ver2.8.10](http://hds.skr.jp/hskymon/hskymon-2.8.10-win64-installer-en.EXE)  
 [Change Log](http://hds.skr.jp/hskymon/ChangeLog)
 
-#  How to install [#s68b4abe]
+#  How to install
 ###  Compile from source (linux / MacOSX with Xquartz) [#j39f85c1]
 1.  extract the source tar ball and change directory.
-1.  If you download the source code via git
-```
-% git clone https://github.com/chimari/hskymon.git
-```
-  Then,
-```
-% cd hskymon
-% touch configure configure.ac aclocal.m4 Makefile.am Makefile.in
-```
-  This is necessary to avoid errors on aclocal.
-+ __./configure__  
+1.  If you download the source code via git  
+    ```
+    % git clone https://github.com/chimari/hskymon.git
+    ```  
+    Then,  
+    ```
+    % cd hskymon  
+    ```  
+    ```
+    % touch configure configure.ac aclocal.m4 Makefile.am Makefile.in
+    ```  
+    This is necessary to avoid errors on aclocal.
+1.   __./configure__  
 or __./configure --with-xmlrpc__ (XMLRPC option to connect with the Gen2 status server)  
-If you compile with the XMLRPC option, you need libxmlrpc-c-devel (or something like that in your distribution) package.  
-If you find some errors concerning aclocal etc. stop the configure script, please use ./autogen.sh instead of ./configure .
+    If you compile with the XMLRPC option, you need libxmlrpc-c-devel (or something like that in your distribution) package.  
+    If you find some errors concerning aclocal etc. stop the configure script, please use ./autogen.sh instead of ./configure .
 1.  __make__
 1.  __sudo make install__
 
-###  Installation on Windows [#f760fd94]
+###  Installation on Windows
 *  Just download and execute the installer (.EXE)
 *  Windows ver. of hskymon does not have XMLRPC option.
 
-###  Compile on Windows with msys1.x (32bit; just a memo for developer) [#ob1f9d50]
+###  Compile on Windows with msys1.x (32bit; just a memo for developer)
 *  You can compile this program on the Windows system with msys + mingw + gtk for Win32.
 *  Extract the source tar-ball in your msys environment.
 Then, run __makewin32.sh__ to create hskymon.exe in ~/dist/bin/ .
-###  Making an environment with msys2 (just a memo for developer) [#f6e4e7a8]
-*  Download of msys2 from
-[[here:http://sourceforge.net/projects/msys2/files/Base/]]. You should use 64bit ver., if your system is 64bit OS
-(64Bit=x86_64, 32Bit=i686).
-*  Update msys2
-```
-$ pacman -Suy
-```
-*  Installation of some programs
-```
-$ pacman -S vim gcc git gcc-libs openssh make
-$ pacman -S mingw-w64-x86_64-toolchain
-$ pacman -S mingw-w64-x86_64-libxml2
-$ pacman -S mingw-w64-x86_64-gtk2
-$ pacman -S automake autoconf libtool openssl
-  You can search packages with $ pacman -Ss (a part of package name) 
-```
-*  Clone the source code via git
-```
-% git clone https://github.com/chimari/hskymon.git
-```
-*  touch
-```
-% cd hskymon
-% touch configure configure.ac aclocal.m4 Makefile.am Makefile.in
-```
-*  Edit makewin32.sh and execute
-```
-remove '-m pentium3'
-CFLAGS=-O3 --> -O2。
-```
 
-#  File types for object list [#a51a684e]
+###  Making an environment with msys2 (just a memo for developer)
+*  Download of msys2 from
+[here](http://sourceforge.net/projects/msys2/files/Base/). You should use 64bit ver., if your system is 64bit OS
+(64Bit=x86_64, 32Bit=i686).
+*  Update msys2  
+    ```
+    $ pacman -Suy
+    ```
+*  Installation of some programs  
+    ```
+    $ pacman -S vim gcc git gcc-libs openssh make
+    ```  
+    ```
+    $ pacman -S mingw-w64-x86_64-toolchain
+    ```  
+    ```
+    $ pacman -S mingw-w64-x86_64-libxml2
+    ```  
+    ```
+    $ pacman -S mingw-w64-x86_64-gtk2
+    ```  
+    ```
+    $ pacman -S automake autoconf libtool openssl
+    ```  
+    You can search packages with  
+    ```
+    $ pacman -Ss (a part of package name) 
+    ```
+*  Clone the source code via git  
+    ```
+    % git clone https://github.com/chimari/hskymon.git
+    ```
+*  touch  
+    ```
+    % cd hskymon
+    ```  
+    ```
+    % touch configure configure.ac aclocal.m4 Makefile.am Makefile.in
+    ```
+*  Edit makewin32.sh and execute  
+    ```
+    remove '-m pentium3'
+    ```  
+    ```
+    CFLAGS=-O3 --> -O2。
+    ```
+
+#  File types for object list
 You can use the following types for your target list.
-###  OPE file [#zf1e27d6]
+###  OPE file
 You can use __OPE__ files for Subaru SOSs/Gen2.
 *  If OPE load some PRM file, in which stores standard stars, they are also automatically loaded. Or you can merge any PRM files manually ([[Menu>#a85b7c5b]] in Main Window-->"File"-->"Merge PRM").
 *  If you are using hskymon with XMLRPC option on Gen2 system, you can synchronizedly open OPE files opened in IntegGUI ([[Menu>#a85b7c5b]] in Main window-->"File"-->"Sync OPE with IntegGUI".
-###  CSV (camma separated) list [#scea59b3]
+###  CSV (camma separated) list
 You can also use __CSV list__ text files for your target list like
 ```
 Object Name, RA(hhmmss.ss), Dec(ddmmss.ss), Equinox, Free comments
@@ -101,21 +118,21 @@ Object Name, RA(hhmmss.ss), Dec(ddmmss.ss), Equinox, Free comments
 Load CSV list files : [[Menu>#a85b7c5b]] in Main window-->"File"-->"Open(Merge) CSV List".
 
 
-#  FAQ [#j846d350]
-###  How to read OPE files. [#k223aae4]
+#  FAQ
+###  How to read OPE files.
 In Gen2 system Gen2 : [[Menu>#a85b7c5b]] in Main Window-->__File__-->__Sync OPE w/IntegGUI__ to synchronize OPE files opened in IntegGUI.  
 Other environment : [[Menu>#a85b7c5b]] in Main Window-->__File__-->__Open OPE__ or __Merge OPE__ for additional OPE files.
 
-###  It's annoying to load all OPE files in which only one object is contained (COMICS case?). [#qe96d5a9]
+###  It's annoying to load all OPE files in which only one object is contained (COMICS case?).
 In this case, you can prepare a CSV text for your target list and put it into the same directory where OPE files are stored.
 
-###  I want to check positions of objects at a specific time and date. [#z78a78a6]
+###  I want to check positions of objects at a specific time and date.
 You can change the mode in [[Main Window>#rda4dff8]] from __Current__ to __Set__ mode.  
 Then, specify __Date__ and __HST__ to be presented, and click the most left button in __Action__ (__Set Date & Time__) to display the celestial condition at the specific time and date.
 *  In this Set mode, you can use __Rew__/__FF__ buttons in __Action__ to show the backward/forward animation. The animation stop with the same button.
 *  __Evening__/__Morning__ buttons set the time to the evening/morning on the specific date.
 
-###  Connection to the AllSky Camera (default: CFHT ASIVA Mid-IR) [#cf93f434]
+###  Connection to the AllSky Camera (default: CFHT ASIVA Mid-IR)
 Push __All Sky Camera__ in __ASC/TelStat__ of [[Main Window>#rda4dff8]].  
 *  The default update interval is 120 seconds.
 - The differential image between the latest two images is displayed to enhance the contrast of clouds in default.  
@@ -123,21 +140,21 @@ If you want to see raw images of AllSky Camera, please check off "AllSky-Cam"-->
 *  __SkyCheck__ mode enables you to show the animation using the latest 20 frames of AllSky camera to check the recent sky condition.
 *  For quick sky check, you can hide all characters and objects in Sky Monitor with __Hide Objects and Characters__ button in __ASC/TelStat__.
 
-###  Connection to the telescope status server (only w/XMLRPC option) [#j4f0d4d5]
+###  Connection to the telescope status server (only w/XMLRPC option)
 Push __Telescope Status__ button (Subaru logo at the most right side) in __ASC/TelStat__.
 *  It can be stopped by network troubles or reset of Gen2 side. In such case, an error message will appear on the top-right corner of the Sky Monitor.
 Push again __Telescope Status__ button to recover.
 
-###  How to show the object list [#rae01bdd]
+###  How to show the object list
 Choose __List__-->__Object List__ in the [[menu>#a85b7c5b]] of Main Window to pop up Object List Window.
 
-###  How to display the Elevation/Azimuth/Atmospheric Dispersion plot [#a4d9b3a7]
+###  How to display the Elevation/Azimuth/Atmospheric Dispersion plot
 Select an object in [[Main Target TAB>#x3c77041]] in Object List Window, then push __Plot__ button at the bottom.
 *  In [[Plot Window>#p7125302]], you can change the display range of X-axis with mouse wheel scroll.
 *  You can select the center of X-axis among MidNight/Current/Meridian.
 
 
-###  How to show the finding chart of your target [#dd21dd6d]
+###  How to show the finding chart of your target
 Select an object in [[Main Target TAB>#x3c77041]] in Object List Window, then push __Finding Chart__ button at the bottom.
 *  The finding chart image will be retrieved from the other sites (SkyView, SDSS etc.) via HTTP connection.
 In some cases,  network connection makes rhis function slow/heavy. 
@@ -149,16 +166,16 @@ The position angle and flip of the image can be also specified.
 After changed parameters in this frame, please push __Redraw__ button to reflect your change. 
 If you connected to the Gen2 status server, the current instrument on Gen2 system will be automatically selected.
 
-###  I'd like to check my object in SIMBAD or other database. [#c8960975]
+###  I'd like to check my object in SIMBAD or other database.
 Please select a object in [[Main Target TAB>#x3c77041]] of Object List Window, then use __Browse__ command at the bottom of the window.
 The query result 2 arcmin around the target will be appeared in the browser.
 
-###  The positions of stars, moon, and sun are correct? They look to be shifted a little bit in Sky Monitor. [#x2d4cf8d]
+###  The positions of stars, moon, and sun are correct? They look to be shifted a little bit in Sky Monitor.
 The fish-eye camera usually makes an image non-linear along the zenith angle.
 That's why such shits (along elevation direction mainly) happened among them.
 The positions of all objects are updated every minute considering their precession. Its precision is within a few seconds.
 
-#  All functions in hskymon (ver2.8.10) [#f9860b42]
+#  All functions in hskymon (ver2.8.10)
 ##  Main Window [#rda4dff8]
 
 ![Main](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Main.png)
