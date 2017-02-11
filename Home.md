@@ -7,8 +7,6 @@ It is developed on a linux (ubuntu) system with Gtk+2.8 or later (and
 xmlrpc-c if you connect to the Gen2 status server).  
 You can use it on your PCs -- any UNIX, Microsoft Windows (binary with installer is available), and maybe MacOSX.
 
-#contents
-
 #  Download [#a1aa4e3e]
 *  You can downlod the latest version via github.
 ```
