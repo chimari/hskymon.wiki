@@ -395,7 +395,7 @@ NASA SkyView, SDSS, ESO, StSci etc. are available for the source. ((Temporary fi
 Only square image can be retrieved. After changed Instrument, the size will be automatically adjusted.
     *  __Scale/Color__ : Only with SkyView, you can choose the display scale (Linear/Log/Sqrt/HistEq/LogLog) and the inverse (__Inv__) of the finding chart image.
 
-*  __Instrument__ : Select the Subaru instrument to be drawn its FOV. &color(red){After changed parameters in this frame, please click __Redraw__ to redraw the FOV of the instrument.};
+*  __Instrument__ : Select the Subaru instrument to be drawn its FOV. &color(red){After changed parameters in this frame, please click __Redraw__ to redraw the FOV of the instrument.};  
 ![FC_Instrument](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FC_Instrument.png)
     *  __Redraw__ : Redraw the FOV of the instrument.
     *  __Instrument__ : Select the instrument.
@@ -407,13 +407,13 @@ Other : North is up=0deg, East is up=90deg
     *  __Flip__ : Flip (mirror) the finding chart.
 
 - __SIMBAD__ or __NED__ : Database query in SIMBAD or NED to identify objects in the finding chart.  
-Maximum object number is 500. Pay attention to the size of FOV. Especially in the case of NED, the number of the identified objects could be huge.((The queried result of NED can be sorted only from the outer edge to the center of the image.)).
+Maximum object number is 500. Pay attention to the size of FOV. Especially in the case of NED, the number of the identified objects could be huge.((The queried result of NED can be sorted only from the outer edge to the center of the image.)).  
 ![FC_SIMBAD](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FC_SIMBAD.png)
     *  __Query__ : Database query via HTTP((A temporary file, /tmp/database_fc.xml, will be created.))。
     *  __Disp__ : ON/OFF of the display of the queried result on the finding chart.
     *  __Auto__ : ON/OFF of the Automatic database query after every new finding chart image retrieving.
-    *  __Search Param.__ : Change parameters for database query. You can select the database and change parameters for them.
-![FC_conf](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FC_conf.png)
+    *  __Search Param.__ : Change parameters for database query. You can select the database and change parameters for them.  
+![FC_conf](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FC_Conf.png)
 -- __Proper motions__ of each query object can be displayed when you queried on SIMBAD.  
 &color(green){The gree line and dot}; shows the proper motion from 2000 to the observing date (the date specified in [[Main Window>#rda4dff8]]).  
 __OPE Def.__ in [[Finding Chart TAB>#e4c7cbd5]] makes a definition considering the shift by proper motion (The green dot point in the image).
