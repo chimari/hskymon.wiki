@@ -165,7 +165,7 @@ The positions of all objects are updated every minute considering their precessi
 
 ![Main](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Main.png)
 ###  Menu [#a85b7c5b]
-#ref(hskymon_Main_Menu.png)
+![Main_Menu](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Main_Menu.png)
 *  ''File''
 -- ''Sync OPE w/IntegGUI'' : Synchronize OPE files which opened in IntegGUI (only w/XMLRPC option)  
 &color(red){Up to 32 OPE files; Max of object numbers in total is 2000.};
@@ -185,19 +185,19 @@ The positions of all objects are updated every minute considering their precessi
 
 *  ''AllSky-Cam''
     *  ''Show Diff. Image'' : ON/OFF of differential image for AllSky Camera.
--- ''Diff. Parameters'' : Change parameters for creating differential images (contrast, base, averaging filters etc.). After changed parameters, new differential images will be created automatically.   
-#ref(hskymon_DiffImage.png)
+-- ''Diff. Parameters'' : Change parameters for creating differential images (contrast, base, averaging filters etc.). After changed parameters, new differential images will be created automatically. 
+![DiffImage](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_DiffImage.png)  
         *  ''Contrast'' : Contrast for differential images (Larger number create higher contrast).
         *  ''Base'' : Zero point for differential images (Larger number create brighter image).
         *  ''Filtering'' : Averaging filters for noise reduction.
     *  ''Diaplay Parameters'' : Change display parameters for AllSky Camera (To make a good contrast with objects on the skymonitor, AllSky Camera images can be darken.).
-#ref(hskymon_DispAllSky.png)
+![DispAllSky](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_DispAllSky.png)
         *  ''Screen'' : Parameters to change the brightness of AllSky Camera images.
         *  ''Saturation Factor'' : Larger number makes higher contrasted images.
 
 *  ''Search Param.''
     *  ''Standard'' : Change parameters for standard star search.
-#ref(hskymon_Std_conf.png)
+![Std_conf](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Std_conf.png)
 Change search parameters for __Standard__ command button in [[Main Target TAB>#x3c77041]] of Object List Window (Standard Locator/Rapid Rotator/Mid-IR Standard)
         *  ''Sky Area'' : delta RA and delta Dec. from the target.
     *  ''Database Query'' : Change search parameters for database query in [[Finding Chart Window>#j68a3fb1]].
@@ -209,7 +209,7 @@ Change search parameters for __Standard__ command button in [[Main Target TAB>#x
 Changes will be saved in ~/.hskymon and will be also reflected form the next start up.
 
 ###  Commands [#k285e415]
-#ref(hskymon_Main_Com.png)
+![Main_Com](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Main_Com.png)
 *  ''Mode''
     *  ''Current'' : Display objects in current time.
     *  ''Set'' : Display objects in specified time.
@@ -238,7 +238,7 @@ Click again to stop the animation.
 
 ##  Object List Window [#k971505e]
 ###  Main Target TAB [#x3c77041]
-#ref(hskymon_List.png)
+![List](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_List.png)
 &color(red){The table in this TAB synchronize by clicking an object in [[Main Window>#rda4dff8]].};  
 The parameters shown in the table can be configured in [[Properties Window>#ye50eee5]].
 1.  Check mark : Only checked objects appear in Sky Monitor.
@@ -272,14 +272,14 @@ The distabce between the observing and the guiding wavelengths. Each wavelength 
 1.  ''Note'' : Free comments (only for CSV list)
 
 ###  Coomand buttons in Main Target TAB [#a72af6ae]
-#ref(hskymon_List_Com.png)
+![List_Com](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_List_Com.png)
 These should be used after selected a target in the table.  
 
 *  ''Plot'' : Display [[Plot Window>#p7125302]] (Elevation etc.).
 *  ''AD'' : Display [[Atmospheric Dispersion Chart>#h0da25cb]].
 *  ''Finding Chart'' : Display [[Finding Chart Window>#j68a3fb1]].
 *  ''Add'' : Add an object into the list. Its coordinate can be queried in SIMBAD or NED.
-#ref(hskymon_AddObj.png)
+![AddObj](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_AddObj.png)
 *  ''Del'' : Delete the object from the table.
 *  ''Up'' : Move the object upper side.
 *  ''Down'' : Move the object down side.
@@ -312,10 +312,10 @@ The followings are the program own database.
     *  HDS Efficiency : Display spectrophotometric standards for Subaru HDS efficiency measurement.
 
 ###  Standard TAB [#z3d1dac7]
-#ref(hskymon_List_Std.png)
+![List_Std](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_List_Std.png)
 The result of ''Standard Search'' in [[Main Target TAB>#x3c77041]] will be shown here (&color(red){Max 100 stars};).  
 The resultant standards are displayed in [[Main Window>#rda4dff8]]
-#ref(hskymon_Stdanime.gif)
+![Stdanime](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Stdanime.gif)
 with pink circles (red ones are the selected standard in this TAB). The table may be sorted by Dist.(distance from the target [deg]).
 *  ''Find Standard'' : Re-query standards.
 *  ''Display Standards in SkyMon'' : ON/OFF of the display of standards in [[Main Window>#rda4dff8]].
@@ -323,14 +323,14 @@ with pink circles (red ones are the selected standard in this TAB). The table ma
 *  ''OPE Def.'' : Create a definition for OPE file, Copy to clipboard with the button  on the right side to edit OPE files in a text editor.
 
 ###  Finding Chart TAB [#e4c7cbd5]
-#ref(hskymon_List_FC.png)
+![List_FC](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_List_FC.png)
 Display the objects list queried in [[Finding Chart Window>#j68a3fb1]] (&color(red){Max. 500 objects};).  
 Functions of each button in this TAB is almost same as ones in [[Standard TAB>#z3d1dac7]].
 
 ##  Plot Window [#p7125302]
-#ref(hskymon_Plot.png)
+![Plot](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Plot.png)
 ###  Commands [#e7eff1e3]
-#ref(hskymon_Plot_Com.png)
+![Plot_Com](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Plot_Com.png)
 *  ''Parameter'' : Parameter to be plotted in Y-axis.
     *  ''Elevation'' : Elevation
     *  ''Azimuth'' : Azimuth (-180 -- +180 deg)
@@ -358,11 +358,11 @@ Functions of each button in this TAB is almost same as ones in [[Standard TAB>#z
 The X display range can be changed with the mouse scroll wheel.
 
 ##  Finding Chart Window [#j68a3fb1]
-#ref(hskymon_FCanime.gif)
+![FCanime](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FCanime.gif)
 ###  Commands [#fe705b13]
 *  ''Image Source'' : &color(red){After changed parameters in this frame, please click ''Download & Redraw'' to retrieve the new finding chart image.};
-#ref(hskymon_FC_Source.png)
-    *  ''Download & Redraw'' : Download and redraw the finding chart image via HTTP.
+![FC_source](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FC_Source.png)
+*  ''Download & Redraw'' : Download and redraw the finding chart image via HTTP.
 -- ''Image Source'' : The HTTP source for finding chart images.  
 NASA SkyView, SDSS, ESO, StSci etc. are available for the source. ((Temporary files -- /tmp/dss.html, /tmp/dss.jpg etc. -- will be created.))。
 -- ''Size'' : Size of the finding chart.[arcmin]  
@@ -370,7 +370,7 @@ Only square image can be retrieved. After changed Instrument, the size will be a
     *  ''Scale/Color'' : Only with SkyView, you can choose the display scale (Linear/Log/Sqrt/HistEq/LogLog) and the inverse (''Inv'') of the finding chart image.
 
 *  ''Instrument'' : Select the Subaru instrument to be drawn its FOV. &color(red){After changed parameters in this frame, please click ''Redraw'' to redraw the FOV of the instrument.};
-#ref(hskymon_FC_Instrument.png)
+![FC_Instrument](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FC_Instrument.png)
     *  ''Redraw'' : Redraw the FOV of the instrument.
     *  ''Instrument'' : Select the instrument.
     *  ''Detail'' : ON/OFF of the detailed view of the FOV.
@@ -381,21 +381,21 @@ Other : North is up=0deg, East is up=90deg
     *  ''Flip'' : Flip (mirror) the finding chart.
 
 - ''SIMBAD'' or ''NED'' : Database query in SIMBAD or NED to identify objects in the finding chart.  
-Maximum object number is 500. Pay attention to the size of FOV. Especially in the case of NED, the number of the identified objects could be huge.((The queried result of NED can be sorted only from the outer edge to the center of the image.))。
-#ref(hskymon_FC_SIMBAD.png)
+Maximum object number is 500. Pay attention to the size of FOV. Especially in the case of NED, the number of the identified objects could be huge.((The queried result of NED can be sorted only from the outer edge to the center of the image.)).
+![FC_SIMBAD](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FC_SIMBAD.png)
     *  ''Query'' : Database query via HTTP((A temporary file, /tmp/database_fc.xml, will be created.))。
     *  ''Disp'' : ON/OFF of the display of the queried result on the finding chart.
     *  ''Auto'' : ON/OFF of the Automatic database query after every new finding chart image retrieving.
     *  ''Search Param.'' : Change parameters for database query. You can select the database and change parameters for them.
-#ref(hskymon_FCDB_conf.png)
+![FC_conf](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FC_conf.png)
 -- ''Proper motions'' of each query object can be displayed when you queried on SIMBAD.  
 &color(green){The gree line and dot}; shows the proper motion from 2000 to the observing date (the date specified in [[Main Window>#rda4dff8]]).  
 __OPE Def.__ in [[Finding Chart TAB>#e4c7cbd5]] makes a definition considering the shift by proper motion (The green dot point in the image).
-#ref(hskymon_FC_ProperMotion.png)
+![FC_ProperMotion](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FC_ProperMotion.png)
 (The image shows the case of Barnard star.)
 
 *  ''Action''
-#ref(hskymon_FC_Action.png)
+![FC_Action](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FC_Action.png)
     *  ''Save as PDF'' : Save the char to PDF.
     *  ''Print Out'' : Print out the chart.
     *  ''Show Help'' : Display helps for Finding Chart Window.
@@ -411,7 +411,7 @@ __OPE Def.__ in [[Finding Chart TAB>#e4c7cbd5]] makes a definition considering t
     *  CTRL + Wheel scroll : Rotate the position angle with 1-degree step.
 
 ##  AD Chart Window [#h0da25cb]
-#ref(hskymon_AD.png)
+![AD](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_AD.png)
 Display of the Atmospheric Dispersion (AD) Chart.
 *  ''Action''
     *  ''Quit'' : Close AD Chart Window.
@@ -431,14 +431,14 @@ The setups will be stored in ~/.hskymon and reflected at the next start up.
 ###  Observatory [#af0e1028]
 Setup for observatory condition. The default is of course __Subaru Telescope__.
 But, you can adopt this program to the other telescopes.
-#ref(hskymon_Prop_Observatory.png)
+![Prop_Observatory](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Prop_Observatory.png)
 *  Some of main telescopes in the world are registered and can be selected. Furthermore, you can add a new telescope manually.
 *  The slewing speed of the Subaru telescope is 0.5 deg/sec for both of Az. and El.
 *  Pointing Analysis Correction is not necessary in usual case.
 
 ###  AllSky Camera [#n3b68d44]
 Configuration for AllSky Camera. The default is CFHT ASIVA (Mid-IR).
-#ref(hskymon_Prop_AllSky.png)
+![Prop_AllSky](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Prop_AllSky.png)
 *  Some of cameras in the world main telescopes are registered here.
 But, you can add a new camera.
 *  Specify X and Y pixel for the zenith, diameter to the horizon, rotation angle for the north is up in the image.
@@ -447,23 +447,24 @@ But, you can add a new camera.
 
 ###  Atmospheric Dispersion [#ndcbb0e7]
 Parameters for Atmoshperic Dispersion calculation.
-#ref(hskymon_Prop_AD.png)
+![Prop_AD](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Prop_AD.png)
 
 ###  Object List [#mb9a6e12]
 Display parameters for Object List ([[Main Target TAB>#x3c77041]]).
-#ref(hskymon_Prop_List.png)
+![Prop_List](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Prop_List.png)
 
 ###  Telescope Status [#v2dc3905]
-Parameters for Gen2 status server Gen2 (only w/XMLRPC option)。
-#ref(hskymon_Prop_TelStat.png)
+Parameters for Gen2 status server Gen2 (only w/XMLRPC option).
+![Prop_TelStat](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Prop_TelStat.png)
 
 ###  Browsing [#f99fae7a]
 Paramters for Browsing and Network access.
-#ref(hskymon_Prop_Browsing.png)
+![Prop_Browsing](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Prop_Browsing.png)
 *  No browser setup in Windows（using the system default browser).
 *  Skyview RGB composite in Finding Chart can make faked color images using any 3-band image sources in SkyView.
 Its sources can be selected here.
 
 ###  Color/Font [#d7e809f2]
 Setups for colors and fonts used in [[Main Window>#rda4dff8]].
-#ref(hskymon_Prop_Color.png)
+![Prop_Color](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Prop_Color.png)
+
