@@ -246,51 +246,51 @@ The parameters shown in the table can be configured in [[Properties Window>#ye50
 The locked object is selected when the distance between the object's coordinate and the current telescope position is less than 1 degree and the smallest among the object list.  
 Of course, the telescope offset and dithering offset is not counting here. This means that this lock mark is not perfect in all time.
 1.  Object Number : (OPE file number)-(Object number in OPE file). (Sortable)
-1.  ''Def.'' : Definition in OPE file (Sortable)。&color(red){Not displayed in default setting. Please change the configuration [[here>#mb9a6e12]].};
-1.  ''Name'' : Object names. Colored in each OPE file (Sortable)
-1.  ''Az'' : Azimuth [deg] (Sortable)
+1.  __Def.__ : Definition in OPE file (Sortable)。&color(red){Not displayed in default setting. Please change the configuration [[here>#mb9a6e12]].};
+1.  __Name__ : Object names. Colored in each OPE file (Sortable)
+1.  __Az__ : Azimuth [deg] (Sortable)
 Az display ramge can be changed in __AzEl__ at the bottom of this TAB (default: -180 to +180).
-1.  ''El'' : Elevation [deg] (Sortable)
+1.  __El__ : Elevation [deg] (Sortable)
 1.  Up/Down mark : Current status of the object mortion.
     *  &color(blue){Blue}; : El > 60
     *  &color(green){Green}; : 30 < El < 60
     *  &color(orange){Yellow}; : 15 < El < 30 (out of ADC range)
     *  &color(red){Red}; : 0 < El < 15 (out of Telescope range) 
     *  not displayed : El < 0
-1.  ''Max. El'' : Max Elevation [deg] and telescope direction at meridian (N or S) (Sortable). &color(red){Not displayed in default setting. Please change the configuration [[here>#mb9a6e12]].};
-1.  ''Sec Z'' : Airmass (sec(z)). &color(red){Not displayed in default setting. Please change the configuration [[here>#mb9a6e12]].};
-1.  ''HA'' : Hour Angle [hour] (Sortable)
-1.  ''Slew'' : (Only w/XMLRPC option) Slewing time from the current telescope position [min&sec] (Sortable)
-+ ''AD'' : Atmospheric Dispersion [arcsec]  
+1.  __Max. El__ : Max Elevation [deg] and telescope direction at meridian (N or S) (Sortable). &color(red){Not displayed in default setting. Please change the configuration [[here>#mb9a6e12]].};
+1.  __Sec Z__ : Airmass (sec(z)). &color(red){Not displayed in default setting. Please change the configuration [[here>#mb9a6e12]].};
+1.  __HA__ : Hour Angle [hour] (Sortable)
+1.  __Slew__ : (Only w/XMLRPC option) Slewing time from the current telescope position [min&sec] (Sortable)
++ __AD__ : Atmospheric Dispersion [arcsec]  
 The distabce between the observing and the guiding wavelengths. Each wavelength can be changed in [[Properties>#ndcbb0e7]] (default: 3500 and 6500).
-1.  ''Ang'' : Prallactic Angles [deg] (N=0deg, E=90deg)
-1.  ''H-PA'' : Position angle in HDS w/o ImR [deg] &color(red){Not displayed in default setting. Please change the configuration [[here>#mb9a6e12]].};
-1.  ''Moon'' : Separation from the moon [deg]. &color(red){Not displayed in default setting. Please change the configuration [[here>#mb9a6e12]].};
-1.  ''RA'' : Right Accession [hhmmss.ss] (Sortable)
-1.  ''Dec'' : Declination [+ddmmss.ss] (Sortable)
-1.  ''Epoch'' : Equinox [year]
-1.  ''Note'' : Free comments (only for CSV list)
+1.  __Ang__ : Prallactic Angles [deg] (N=0deg, E=90deg)
+1.  __H-PA__ : Position angle in HDS w/o ImR [deg] &color(red){Not displayed in default setting. Please change the configuration [[here>#mb9a6e12]].};
+1.  __Moon__ : Separation from the moon [deg]. &color(red){Not displayed in default setting. Please change the configuration [[here>#mb9a6e12]].};
+1.  __RA__ : Right Accession [hhmmss.ss] (Sortable)
+1.  __Dec__ : Declination [+ddmmss.ss] (Sortable)
+1.  __Epoch__ : Equinox [year]
+1.  __Note__ : Free comments (only for CSV list)
 
 ###  Coomand buttons in Main Target TAB [#a72af6ae]
 ![List_Com](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_List_Com.png)
 These should be used after selected a target in the table.  
 
-*  ''Plot'' : Display [[Plot Window>#p7125302]] (Elevation etc.).
-*  ''AD'' : Display [[Atmospheric Dispersion Chart>#h0da25cb]].
-*  ''Finding Chart'' : Display [[Finding Chart Window>#j68a3fb1]].
-*  ''Add'' : Add an object into the list. Its coordinate can be queried in SIMBAD or NED.
+*  __Plot__ : Display [[Plot Window>#p7125302]] (Elevation etc.).
+*  __AD__ : Display [[Atmospheric Dispersion Chart>#h0da25cb]].
+*  __Finding Chart__ : Display [[Finding Chart Window>#j68a3fb1]].
+*  __Add__ : Add an object into the list. Its coordinate can be queried in SIMBAD or NED.
 ![AddObj](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_AddObj.png)
-*  ''Del'' : Delete the object from the table.
-*  ''Up'' : Move the object upper side.
-*  ''Down'' : Move the object down side.
+*  __Del__ : Delete the object from the table.
+*  __Up__ : Move the object upper side.
+*  __Down__ : Move the object down side.
 
-*  ''AzEl'' : Change the Azimuth display range. Select one of the following, then push reload button.
+*  __AzEl__ : Change the Azimuth display range. Select one of the following, then push reload button.
     *  -270 : -270 < Az < +90
     *  Normal : -180 < Az < +180
     *  +270 : -90 < Az <+270
 *  Reload button : Update positions of objects (not necessary in usual operation, because the program automatically calculate them every minute).
 
-*  ''Browse'' : Open web browser to access to the web data base sites. Select one of the following, the clock ''Go''.
+*  __Browse__ : Open web browser to access to the web data base sites. Select one of the following, the clock __Go__.
     *  SIMBAD 
     *  NED
     *  SDSS (Data Release 8)
@@ -300,8 +300,8 @@ These should be used after selected a target in the table.
     *  Spitzer Archive
     *  CASIS (Cornel Atlas of Spitzer/IRS Sources) : Spitzer/IRS quick reduced spectra 
 
-*  ''Standard'' : Search standard for the object selected in [[Main Target TAB>#x3c77041]]. Select one of the following database and click ''Search''. The result will be displayed in  [[Standard TAB>#z3d1dac7]].
-    *  Standard Locator : Query stars with specified magnitudes and spectral types in ''UKIRT Faint Standards'',  ''HIPPARCOS'', or ''SAO'' catalogs.
+*  __Standard__ : Search standard for the object selected in [[Main Target TAB>#x3c77041]]. Select one of the following database and click __Search__. The result will be displayed in  [[Standard TAB>#z3d1dac7]].
+    *  Standard Locator : Query stars with specified magnitudes and spectral types in __UKIRT Faint Standards__,  __HIPPARCOS__, or __SAO__ catalogs.
     *  Rapid Rotator : Query rapid rotators with specified magnitudes and spectral types.
 -- Mid-IR Standard : Query stars with specified IRAS fluxes.  
 &color(red){Above 3 connect to SIMBAD to query the database.};((a temporary file, /tmp/database_fc.xml , will be created.))  
@@ -313,14 +313,14 @@ The followings are the program own database.
 
 ###  Standard TAB [#z3d1dac7]
 ![List_Std](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_List_Std.png)
-The result of ''Standard Search'' in [[Main Target TAB>#x3c77041]] will be shown here (&color(red){Max 100 stars};).  
+The result of __Standard Search__ in [[Main Target TAB>#x3c77041]] will be shown here (&color(red){Max 100 stars};).  
 The resultant standards are displayed in [[Main Window>#rda4dff8]]
 ![Stdanime](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Stdanime.gif)
 with pink circles (red ones are the selected standard in this TAB). The table may be sorted by Dist.(distance from the target [deg]).
-*  ''Find Standard'' : Re-query standards.
-*  ''Display Standards in SkyMon'' : ON/OFF of the display of standards in [[Main Window>#rda4dff8]].
-*  ''Browse'' : Browse the selected standard in SIMBAD using a web browser.
-*  ''OPE Def.'' : Create a definition for OPE file, Copy to clipboard with the button  on the right side to edit OPE files in a text editor.
+*  __Find Standard__ : Re-query standards.
+*  __Display Standards in SkyMon__ : ON/OFF of the display of standards in [[Main Window>#rda4dff8]].
+*  __Browse__ : Browse the selected standard in SIMBAD using a web browser.
+*  __OPE Def.__ : Create a definition for OPE file, Copy to clipboard with the button  on the right side to edit OPE files in a text editor.
 
 ###  Finding Chart TAB [#e4c7cbd5]
 ![List_FC](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_List_FC.png)
@@ -331,28 +331,28 @@ Functions of each button in this TAB is almost same as ones in [[Standard TAB>#z
 ![Plot](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Plot.png)
 ###  Commands [#e7eff1e3]
 ![Plot_Com](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Plot_Com.png)
-*  ''Parameter'' : Parameter to be plotted in Y-axis.
-    *  ''Elevation'' : Elevation
-    *  ''Azimuth'' : Azimuth (-180 -- +180 deg)
-    *  ''Atmospheric Dispersion'' : Atmospheric dispersion and Parallactic angle.
-    *  ''AD-PA vs El.'' : Parallactic angle and Elevation.
-    *  ''Separation from the Moon'' : Separation from the moon and Elevation.
-    *  ''HDS PA w/o ImR'' : NsOpt HDS position angle w/o Image Rotator (ImR)
-*  ''Action''
-    *  ''Refresh'' : Redraw the plot (Automatic redraw in Current mode every minute)
-    *  ''Quit'' : Close this window.
-    *  ''Save as PDF'' : Save the plot to PDF.
-    *  ''Print Out'' : Print out the plot.
--- ''Plot Moon'' : Display the moon elevation plot.  
+*  __Parameter__ : Parameter to be plotted in Y-axis.
+    *  __Elevation__ : Elevation
+    *  __Azimuth__ : Azimuth (-180 -- +180 deg)
+    *  __Atmospheric Dispersion__ : Atmospheric dispersion and Parallactic angle.
+    *  __AD-PA vs El.__ : Parallactic angle and Elevation.
+    *  __Separation from the Moon__ : Separation from the moon and Elevation.
+    *  __HDS PA w/o ImR__ : NsOpt HDS position angle w/o Image Rotator (ImR)
+*  __Action__
+    *  __Refresh__ : Redraw the plot (Automatic redraw in Current mode every minute)
+    *  __Quit__ : Close this window.
+    *  __Save as PDF__ : Save the plot to PDF.
+    *  __Print Out__ : Print out the plot.
+-- __Plot Moon__ : Display the moon elevation plot.  
 &color(red){Because the calculation of the moon position require some extent of CPU time, the refresh of the plot might go slow.};。
-*  ''Plot''
-    *  ''Single Object'' : Plot only one object selected in [[Main Target TAB>#x3c77041]].
-    *  ''Selected Objects'' : Plot objects checked in [[Main Target TAB>#x3c77041]].
-    *  ''All Objects'' : Plot all objects.
-*  ''Centered on'' : Center of X-axis.
-    *  ''MidNight'' : Midnight (0h).
-    *  ''Current'' : Current time (fixed to 1/4 from the left.)
-    *  ''Meridian'' : Object's meridian time.
+*  __Plot__
+    *  __Single Object__ : Plot only one object selected in [[Main Target TAB>#x3c77041]].
+    *  __Selected Objects__ : Plot objects checked in [[Main Target TAB>#x3c77041]].
+    *  __All Objects__ : Plot all objects.
+*  __Centered on__ : Center of X-axis.
+    *  __MidNight__ : Midnight (0h).
+    *  __Current__ : Current time (fixed to 1/4 from the left.)
+    *  __Meridian__ : Object's meridian time.
 
 ###  Mouse wheel scroll [#ucbcee7c]
 The X display range can be changed with the mouse scroll wheel.
@@ -360,46 +360,46 @@ The X display range can be changed with the mouse scroll wheel.
 ##  Finding Chart Window [#j68a3fb1]
 ![FCanime](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FCanime.gif)
 ###  Commands [#fe705b13]
-*  ''Image Source'' : &color(red){After changed parameters in this frame, please click ''Download & Redraw'' to retrieve the new finding chart image.};
+*  __Image Source__ : &color(red){After changed parameters in this frame, please click __Download & Redraw__ to retrieve the new finding chart image.};
 ![FC_source](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FC_Source.png)
-*  ''Download & Redraw'' : Download and redraw the finding chart image via HTTP.
--- ''Image Source'' : The HTTP source for finding chart images.  
+*  __Download & Redraw__ : Download and redraw the finding chart image via HTTP.
+-- __Image Source__ : The HTTP source for finding chart images.  
 NASA SkyView, SDSS, ESO, StSci etc. are available for the source. ((Temporary files -- /tmp/dss.html, /tmp/dss.jpg etc. -- will be created.))。
--- ''Size'' : Size of the finding chart.[arcmin]  
+-- __Size__ : Size of the finding chart.[arcmin]  
 Only square image can be retrieved. After changed Instrument, the size will be automatically adjusted.
-    *  ''Scale/Color'' : Only with SkyView, you can choose the display scale (Linear/Log/Sqrt/HistEq/LogLog) and the inverse (''Inv'') of the finding chart image.
+    *  __Scale/Color__ : Only with SkyView, you can choose the display scale (Linear/Log/Sqrt/HistEq/LogLog) and the inverse (__Inv__) of the finding chart image.
 
-*  ''Instrument'' : Select the Subaru instrument to be drawn its FOV. &color(red){After changed parameters in this frame, please click ''Redraw'' to redraw the FOV of the instrument.};
+*  __Instrument__ : Select the Subaru instrument to be drawn its FOV. &color(red){After changed parameters in this frame, please click __Redraw__ to redraw the FOV of the instrument.};
 ![FC_Instrument](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FC_Instrument.png)
-    *  ''Redraw'' : Redraw the FOV of the instrument.
-    *  ''Instrument'' : Select the instrument.
-    *  ''Detail'' : ON/OFF of the detailed view of the FOV.
--- ''PA'' : Position Angle [deg]  
+    *  __Redraw__ : Redraw the FOV of the instrument.
+    *  __Instrument__ : Select the instrument.
+    *  __Detail__ : ON/OFF of the detailed view of the FOV.
+-- __PA__ : Position Angle [deg]  
 SupCam : North is Up=90deg, East is up=0deg (on zview)  
 HSC : North is Up=-90deg, West is up=0deg (on zview)  
 Other : North is up=0deg, East is up=90deg
-    *  ''Flip'' : Flip (mirror) the finding chart.
+    *  __Flip__ : Flip (mirror) the finding chart.
 
-- ''SIMBAD'' or ''NED'' : Database query in SIMBAD or NED to identify objects in the finding chart.  
+- __SIMBAD__ or __NED__ : Database query in SIMBAD or NED to identify objects in the finding chart.  
 Maximum object number is 500. Pay attention to the size of FOV. Especially in the case of NED, the number of the identified objects could be huge.((The queried result of NED can be sorted only from the outer edge to the center of the image.)).
 ![FC_SIMBAD](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FC_SIMBAD.png)
-    *  ''Query'' : Database query via HTTP((A temporary file, /tmp/database_fc.xml, will be created.))。
-    *  ''Disp'' : ON/OFF of the display of the queried result on the finding chart.
-    *  ''Auto'' : ON/OFF of the Automatic database query after every new finding chart image retrieving.
-    *  ''Search Param.'' : Change parameters for database query. You can select the database and change parameters for them.
+    *  __Query__ : Database query via HTTP((A temporary file, /tmp/database_fc.xml, will be created.))。
+    *  __Disp__ : ON/OFF of the display of the queried result on the finding chart.
+    *  __Auto__ : ON/OFF of the Automatic database query after every new finding chart image retrieving.
+    *  __Search Param.__ : Change parameters for database query. You can select the database and change parameters for them.
 ![FC_conf](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FC_conf.png)
--- ''Proper motions'' of each query object can be displayed when you queried on SIMBAD.  
+-- __Proper motions__ of each query object can be displayed when you queried on SIMBAD.  
 &color(green){The gree line and dot}; shows the proper motion from 2000 to the observing date (the date specified in [[Main Window>#rda4dff8]]).  
 __OPE Def.__ in [[Finding Chart TAB>#e4c7cbd5]] makes a definition considering the shift by proper motion (The green dot point in the image).
 ![FC_ProperMotion](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FC_ProperMotion.png)
 (The image shows the case of Barnard star.)
 
-*  ''Action''
+*  __Action__
 ![FC_Action](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FC_Action.png)
-    *  ''Save as PDF'' : Save the char to PDF.
-    *  ''Print Out'' : Print out the chart.
-    *  ''Show Help'' : Display helps for Finding Chart Window.
-    *  ''Quit'' : Close this window.
+    *  __Save as PDF__ : Save the char to PDF.
+    *  __Print Out__ : Print out the chart.
+    *  __Show Help__ : Display helps for Finding Chart Window.
+    *  __Quit__ : Close this window.
 
 ###  Mouse click and wheel scroll [#a58c6675]
     *  Left click (only with queried objects display) : Select a queried object.
@@ -413,17 +413,17 @@ __OPE Def.__ in [[Finding Chart TAB>#e4c7cbd5]] makes a definition considering t
 ##  AD Chart Window [#h0da25cb]
 ![AD](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_AD.png)
 Display of the Atmospheric Dispersion (AD) Chart.
-*  ''Action''
-    *  ''Quit'' : Close AD Chart Window.
-    *  ''Redraw'' : Redraw the chart (Automatic redraw every minute).
-*  ''Instrument'' : Select the following instrumental condition.
-    *  ''ImR / InR'' : The fixed position angle using Image Rotator or Instrumental Rotator.
-    *  ''HDS (w/o ImR)'' : NsOpt HDS w/o Image Rotator (The position angle automatically calculated every minute).
-    *  ''HDS (zeinth)'' : NsOpt HDS w/Image Rotator zenith mode (The position angle automatically calculated every minute). For UV observation.
-- ''Wavelength'' : Wavelengths for observation and guiding [&#197;].  
+*  __Action__
+    *  __Quit__ : Close AD Chart Window.
+    *  __Redraw__ : Redraw the chart (Automatic redraw every minute).
+*  __Instrument__ : Select the following instrumental condition.
+    *  __ImR / InR__ : The fixed position angle using Image Rotator or Instrumental Rotator.
+    *  __HDS (w/o ImR)__ : NsOpt HDS w/o Image Rotator (The position angle automatically calculated every minute).
+    *  __HDS (zeinth)__ : NsOpt HDS w/Image Rotator zenith mode (The position angle automatically calculated every minute). For UV observation.
+- __Wavelength__ : Wavelengths for observation and guiding [&#197;].  
 The light with the long wavelength is displayed with &color(red){red};, and the shorter wavelength is displayed with &color(blue){blue};.
-*  ''Seeing'' : Seeing size of the star [arcsec].
-*  ''Plot'' : The size of the chart [arcsec].
+*  __Seeing__ : Seeing size of the star [arcsec].
+*  __Plot__ : The size of the chart [arcsec].
 
 ##  Properties Window [#ye50eee5]
 The setups will be stored in ~/.hskymon and reflected at the next start up.
