@@ -340,7 +340,7 @@ The followings are the program own database.
 ###  Standard TAB [#z3d1dac7]
 ![List_Std](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_List_Std.png)  
 The result of __Standard Search__ in [[Main Target TAB>#x3c77041]] will be shown here (&color(red){Max 100 stars};).  
-The resultant standards are displayed in [[Main Window>#rda4dff8]]
+The resultant standards are displayed in [[Main Window>#rda4dff8]]  
 ![Stdanime](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Stdanime.gif)  
 with pink circles (red ones are the selected standard in this TAB). The table may be sorted by Dist.(distance from the target [deg]).
 *  __Find Standard__ : Re-query standards.
@@ -386,12 +386,12 @@ The X display range can be changed with the mouse scroll wheel.
 ##  Finding Chart Window [#j68a3fb1]
 ![FCanime](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FCanime.gif)
 ###  Commands [#fe705b13]
-*  __Image Source__ : &color(red){After changed parameters in this frame, please click __Download & Redraw__ to retrieve the new finding chart image.};
-![FC_source](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FC_Source.png)
-*  __Download & Redraw__ : Download and redraw the finding chart image via HTTP.
--- __Image Source__ : The HTTP source for finding chart images.  
+*  __Image Source__ : &color(red){After changed parameters in this frame, please click __Download & Redraw__ to retrieve the new finding chart image.};  
+    ![FC_source](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FC_Source.png)  
+    *  __Download & Redraw__ : Download and redraw the finding chart image via HTTP.
+    *  __Image Source__ : The HTTP source for finding chart images.  
 NASA SkyView, SDSS, ESO, StSci etc. are available for the source. ((Temporary files -- /tmp/dss.html, /tmp/dss.jpg etc. -- will be created.))。
--- __Size__ : Size of the finding chart.[arcmin]  
+    *  __Size__ : Size of the finding chart.[arcmin]  
 Only square image can be retrieved. After changed Instrument, the size will be automatically adjusted.
     *  __Scale/Color__ : Only with SkyView, you can choose the display scale (Linear/Log/Sqrt/HistEq/LogLog) and the inverse (__Inv__) of the finding chart image.
 
@@ -413,15 +413,15 @@ Maximum object number is 500. Pay attention to the size of FOV. Especially in th
     *  __Disp__ : ON/OFF of the display of the queried result on the finding chart.
     *  __Auto__ : ON/OFF of the Automatic database query after every new finding chart image retrieving.
     *  __Search Param.__ : Change parameters for database query. You can select the database and change parameters for them.  
-![FC_conf](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FC_Conf.png)
+![FC_conf](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FC_conf.png)
 -- __Proper motions__ of each query object can be displayed when you queried on SIMBAD.  
 &color(green){The gree line and dot}; shows the proper motion from 2000 to the observing date (the date specified in [[Main Window>#rda4dff8]]).  
-__OPE Def.__ in [[Finding Chart TAB>#e4c7cbd5]] makes a definition considering the shift by proper motion (The green dot point in the image).
-![FC_ProperMotion](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FC_ProperMotion.png)
-(The image shows the case of Barnard star.)
+__OPE Def.__ in [[Finding Chart TAB>#e4c7cbd5]] makes a definition considering the shift by proper motion (The green dot point in the image).  
+    ![FC_ProperMotion](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FC_ProperMotion.png)  
+    (The image shows the case of Barnard star.)
 
-*  __Action__
-![FC_Action](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FC_Action.png)
+*  __Action__  
+    ![FC_Action](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FC_Action.png)
     *  __Save as PDF__ : Save the char to PDF.
     *  __Print Out__ : Print out the chart.
     *  __Show Help__ : Display helps for Finding Chart Window.
@@ -436,8 +436,8 @@ __OPE Def.__ in [[Finding Chart TAB>#e4c7cbd5]] makes a definition considering t
     *  SHIFT + Wheel scroll : Rotate the position angle with 5-degree step.
     *  CTRL + Wheel scroll : Rotate the position angle with 1-degree step.
 
-##  AD Chart Window [#h0da25cb]
-![AD](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_AD.png)
+##  AD Chart Window [#h0da25cb]  
+![AD](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_AD.png)  
 Display of the Atmospheric Dispersion (AD) Chart.
 *  __Action__
     *  __Quit__ : Close AD Chart Window.
@@ -446,7 +446,7 @@ Display of the Atmospheric Dispersion (AD) Chart.
     *  __ImR / InR__ : The fixed position angle using Image Rotator or Instrumental Rotator.
     *  __HDS (w/o ImR)__ : NsOpt HDS w/o Image Rotator (The position angle automatically calculated every minute).
     *  __HDS (zeinth)__ : NsOpt HDS w/Image Rotator zenith mode (The position angle automatically calculated every minute). For UV observation.
-- __Wavelength__ : Wavelengths for observation and guiding [&#197;].  
+*  __Wavelength__ : Wavelengths for observation and guiding [&#197;].  
 The light with the long wavelength is displayed with &color(red){red};, and the shorter wavelength is displayed with &color(blue){blue};.
 *  __Seeing__ : Seeing size of the star [arcsec].
 *  __Plot__ : The size of the chart [arcsec].
