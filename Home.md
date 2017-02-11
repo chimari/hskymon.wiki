@@ -14,8 +14,8 @@ You can use it on your PCs -- any UNIX, Microsoft Windows (binary with installer
     ```
 *  source code (common for UNIX/Windows) -- [ver-2.8.10-20170201](http://hds.skr.jp/hskymon/hskymon-2.8.10-20170201.tar.gz)
 *  Windws 32bit ver. (maybe OK also in 64bit OS. WinXP or later / This version cannot connect  to the Gen2 status server.) with installer -- [ver2.8.10](http://hds.skr.jp/hskymon/hskymon-2.8.10-win32-installer-en.EXE)
-*  Windws 64bit ver. (If you've installed the 32bit ver. hskymon, please uninstall it  prior to the installation. / This version cannot connect  to the Gen2 status server.) with installer -- [ver2.8.10](http://hds.skr.jp/hskymon/hskymon-2.8.10-win64-installer-en.EXE)  
-[Change Log](http://hds.skr.jp/hskymon/ChangeLog)
+*  Windws 64bit ver. (If you've installed the 32bit ver. hskymon, please uninstall it  prior to the installation. / This version cannot connect  to the Gen2 status server.) with installer -- [ver2.8.10](http://hds.skr.jp/hskymon/hskymon-2.8.10-win64-installer-en.EXE)
+*  [Change Log](http://hds.skr.jp/hskymon/ChangeLog)
 
 #  How to install
 ###  Compile from source (linux / MacOSX with Xquartz) [#j39f85c1]
@@ -305,7 +305,7 @@ These should be used after selected a target in the table.
 *  __AD__ : Display [[Atmospheric Dispersion Chart>#h0da25cb]].
 *  __Finding Chart__ : Display [[Finding Chart Window>#j68a3fb1]].
 *  __Add__ : Add an object into the list. Its coordinate can be queried in SIMBAD or NED.
-![AddObj](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_AddObj.png)
+    ![AddObj](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_AddObj.png)
 *  __Del__ : Delete the object from the table.
 *  __Up__ : Move the object upper side.
 *  __Down__ : Move the object down side.
@@ -456,14 +456,14 @@ The setups will be stored in ~/.hskymon and reflected at the next start up.
 
 ###  Observatory [#af0e1028]
 Setup for observatory condition. The default is of course __Subaru Telescope__.
-But, you can adopt this program to the other telescopes.
+But, you can adopt this program to the other telescopes.  
 ![Prop_Observatory](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Prop_Observatory.png)
 *  Some of main telescopes in the world are registered and can be selected. Furthermore, you can add a new telescope manually.
 *  The slewing speed of the Subaru telescope is 0.5 deg/sec for both of Az. and El.
 *  Pointing Analysis Correction is not necessary in usual case.
 
 ###  AllSky Camera [#n3b68d44]
-Configuration for AllSky Camera. The default is CFHT ASIVA (Mid-IR).
+Configuration for AllSky Camera. The default is CFHT ASIVA (Mid-IR).  
 ![Prop_AllSky](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Prop_AllSky.png)
 *  Some of cameras in the world main telescopes are registered here.
 But, you can add a new camera.
@@ -472,25 +472,25 @@ But, you can add a new camera.
 *  20 downloaded images are stored on memory not using temporary files (except the latest one) in default.
 
 ###  Atmospheric Dispersion [#ndcbb0e7]
-Parameters for Atmoshperic Dispersion calculation.
+Parameters for Atmoshperic Dispersion calculation.  
 ![Prop_AD](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Prop_AD.png)
 
 ###  Object List [#mb9a6e12]
-Display parameters for Object List ([[Main Target TAB>#x3c77041]]).
+Display parameters for Object List ([[Main Target TAB>#x3c77041]]).  
 ![Prop_List](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Prop_List.png)
 
 ###  Telescope Status [#v2dc3905]
-Parameters for Gen2 status server Gen2 (only w/XMLRPC option).
+Parameters for Gen2 status server Gen2 (only w/XMLRPC option).  
 ![Prop_TelStat](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Prop_TelStat.png)
 
 ###  Browsing [#f99fae7a]
-Paramters for Browsing and Network access.
+Paramters for Browsing and Network access.  
 ![Prop_Browsing](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Prop_Browsing.png)
 *  No browser setup in Windows（using the system default browser).
 *  Skyview RGB composite in Finding Chart can make faked color images using any 3-band image sources in SkyView.
 Its sources can be selected here.
 
 ###  Color/Font [#d7e809f2]
-Setups for colors and fonts used in [[Main Window>#rda4dff8]].
+Setups for colors and fonts used in [[Main Window>#rda4dff8]].  
 ![Prop_Color](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Prop_Color.png)
 
