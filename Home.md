@@ -27,18 +27,18 @@ You can use it on your PCs -- any UNIX, Microsoft Windows (binary with installer
 ```
 % git clone https://github.com/chimari/hskymon.git
 ```
-Then,
+  Then,
 ```
 % cd hskymon
 % touch configure configure.ac aclocal.m4 Makefile.am Makefile.in
 ```
-This is necessary to avoid errors on aclocal.
-+ ''./configure''  
-or ''./configure --with-xmlrpc'' (XMLRPC option to connect with the Gen2 status server)  
+  This is necessary to avoid errors on aclocal.
++ __./configure__  
+or __./configure --with-xmlrpc__ (XMLRPC option to connect with the Gen2 status server)  
 If you compile with the XMLRPC option, you need libxmlrpc-c-devel (or something like that in your distribution) package.  
 If you find some errors concerning aclocal etc. stop the configure script, please use ./autogen.sh instead of ./configure .
-1.  ''make''
-1.  ''sudo make install''
+1.  __make__
+1.  __sudo make install__
 
 ###  Installation on Windows [#f760fd94]
 *  Just download and execute the installer (.EXE)
@@ -105,25 +105,25 @@ Load CSV list files : [[Menu>#a85b7c5b]] in Main window-->"File"-->"Open(Merge) 
 
 #  FAQ [#j846d350]
 ###  How to read OPE files. [#k223aae4]
-In Gen2 system Gen2 : [[Menu>#a85b7c5b]] in Main Window-->''File''-->''Sync OPE w/IntegGUI'' to synchronize OPE files opened in IntegGUI.  
+In Gen2 system Gen2 : [[Menu>#a85b7c5b]] in Main Window-->__File__-->__Sync OPE w/IntegGUI__ to synchronize OPE files opened in IntegGUI.  
 Other environment : [[Menu>#a85b7c5b]] in Main Window-->__File__-->__Open OPE__ or __Merge OPE__ for additional OPE files.
 
 ###  It's annoying to load all OPE files in which only one object is contained (COMICS case?). [#qe96d5a9]
 In this case, you can prepare a CSV text for your target list and put it into the same directory where OPE files are stored.
 
 ###  I want to check positions of objects at a specific time and date. [#z78a78a6]
-You can change the mode in [[Main Window>#rda4dff8]] from ''Current'' to ''Set'' mode.  
+You can change the mode in [[Main Window>#rda4dff8]] from __Current__ to __Set__ mode.  
 Then, specify __Date__ and __HST__ to be presented, and click the most left button in __Action__ (__Set Date & Time__) to display the celestial condition at the specific time and date.
-*  In this Set mode, you can use ''Rew''/''FF'' buttons in ''Action'' to show the backward/forward animation. The animation stop with the same button.
-*  ''Evening''/''Morning'' buttons set the time to the evening/morning on the specific date.
+*  In this Set mode, you can use __Rew__/__FF__ buttons in __Action__ to show the backward/forward animation. The animation stop with the same button.
+*  __Evening__/__Morning__ buttons set the time to the evening/morning on the specific date.
 
 ###  Connection to the AllSky Camera (default: CFHT ASIVA Mid-IR) [#cf93f434]
-Push ''All Sky Camera'' in ''ASC/TelStat'' of [[Main Window>#rda4dff8]].  
+Push __All Sky Camera__ in __ASC/TelStat__ of [[Main Window>#rda4dff8]].  
 *  The default update interval is 120 seconds.
 - The differential image between the latest two images is displayed to enhance the contrast of clouds in default.  
 If you want to see raw images of AllSky Camera, please check off "AllSky-Cam"-->"Show Diff. Image" in the [[menu>#a85b7c5b]].
-*  ''SkyCheck'' mode enables you to show the animation using the latest 20 frames of AllSky camera to check the recent sky condition.
-*  For quick sky check, you can hide all characters and objects in Sky Monitor with ''Hide Objects and Characters'' button in ''ASC/TelStat''.
+*  __SkyCheck__ mode enables you to show the animation using the latest 20 frames of AllSky camera to check the recent sky condition.
+*  For quick sky check, you can hide all characters and objects in Sky Monitor with __Hide Objects and Characters__ button in __ASC/TelStat__.
 
 ###  Connection to the telescope status server (only w/XMLRPC option) [#j4f0d4d5]
 Push __Telescope Status__ button (Subaru logo at the most right side) in __ASC/TelStat__.
@@ -144,15 +144,15 @@ Select an object in [[Main Target TAB>#x3c77041]] in Object List Window, then pu
 *  The finding chart image will be retrieved from the other sites (SkyView, SDSS etc.) via HTTP connection.
 In some cases,  network connection makes rhis function slow/heavy. 
 Please wait, retry, or try other source in such case. If there are no data at the specific sky area (e.g., SDSS), a simple black screen would appear. 
-*  You can change the source, size, display scale of the finding chart image in ''Image Source'' frame of [[Finding Chart Window>#j68a3fb1]].
+*  You can change the source, size, display scale of the finding chart image in __Image Source__ frame of [[Finding Chart Window>#j68a3fb1]].
 Please push __Download & Redraw__ button after changed parameters in this frame to retrieve the new image reflected your parameter changes.
-*  You can select an instrument for FOV of the chart in ''Instrument'' frame.
+*  You can select an instrument for FOV of the chart in __Instrument__ frame.
 The position angle and flip of the image can be also specified.
 After changed parameters in this frame, please push __Redraw__ button to reflect your change. 
 If you connected to the Gen2 status server, the current instrument on Gen2 system will be automatically selected.
 
 ###  I'd like to check my object in SIMBAD or other database. [#c8960975]
-Please select a object in [[Main Target TAB>#x3c77041]] of Object List Window, then use ''Browse' command at the bottom of the window.
+Please select a object in [[Main Target TAB>#x3c77041]] of Object List Window, then use __Browse__ command at the bottom of the window.
 The query result 2 arcmin around the target will be appeared in the browser.
 
 ###  The positions of stars, moon, and sun are correct? They look to be shifted a little bit in Sky Monitor. [#x2d4cf8d]
@@ -166,74 +166,74 @@ The positions of all objects are updated every minute considering their precessi
 ![Main](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Main.png)
 ###  Menu [#a85b7c5b]
 ![Main_Menu](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Main_Menu.png)
-*  ''File''
--- ''Sync OPE w/IntegGUI'' : Synchronize OPE files which opened in IntegGUI (only w/XMLRPC option)  
+*  __File__
+-- __Sync OPE w/IntegGUI__ : Synchronize OPE files which opened in IntegGUI (only w/XMLRPC option)  
 &color(red){Up to 32 OPE files; Max of object numbers in total is 2000.};
-    *  ''Open OPE'' : Open an OPE files in local system.
-    *  ''Merge OPE'' : Merge an OPE file in local system.
-    *  ''Reload OPE'' : Reload OPE files already opened.
-    *  ''Merge PRM'' : Merge PRM files manually.
-    *  ''Open CSV List'' : Open CSV text list in local system.
-    *  ''Merge CSV List'' : Merge CSV text list in local system.
-    *  ''Quit'' : Quit the program.
+    *  __Open OPE__ : Open an OPE files in local system.
+    *  __Merge OPE__ : Merge an OPE file in local system.
+    *  __Reload OPE__ : Reload OPE files already opened.
+    *  __Merge PRM__ : Merge PRM files manually.
+    *  __Open CSV List__ : Open CSV text list in local system.
+    *  __Merge CSV List__ : Merge CSV text list in local system.
+    *  __Quit__ : Quit the program.
 
-*  ''List''
-    *  ''Object List'' : Open Object List Window.
+*  __List__
+    *  __Object List__ : Open Object List Window.
 
-*  ''Update''
-    *  ''AzEl'' : Recalculate and redraw positions of all objects (This is not necessary in usual operation, because they are updated every minute).
+*  __Update__
+    *  __AzEl__ : Recalculate and redraw positions of all objects (This is not necessary in usual operation, because they are updated every minute).
 
-*  ''AllSky-Cam''
-    *  ''Show Diff. Image'' : ON/OFF of differential image for AllSky Camera.
--- ''Diff. Parameters'' : Change parameters for creating differential images (contrast, base, averaging filters etc.). After changed parameters, new differential images will be created automatically. 
+*  __AllSky-Cam__
+    *  __Show Diff. Image__ : ON/OFF of differential image for AllSky Camera.
+-- __Diff. Parameters__ : Change parameters for creating differential images (contrast, base, averaging filters etc.). After changed parameters, new differential images will be created automatically. 
 ![DiffImage](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_DiffImage.png)  
-        *  ''Contrast'' : Contrast for differential images (Larger number create higher contrast).
-        *  ''Base'' : Zero point for differential images (Larger number create brighter image).
-        *  ''Filtering'' : Averaging filters for noise reduction.
-    *  ''Diaplay Parameters'' : Change display parameters for AllSky Camera (To make a good contrast with objects on the skymonitor, AllSky Camera images can be darken.).
+        *  __Contrast__ : Contrast for differential images (Larger number create higher contrast).
+        *  __Base__ : Zero point for differential images (Larger number create brighter image).
+        *  __Filtering__ : Averaging filters for noise reduction.
+    *  __Diaplay Parameters__ : Change display parameters for AllSky Camera (To make a good contrast with objects on the skymonitor, AllSky Camera images can be darken.).
 ![DispAllSky](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_DispAllSky.png)
-        *  ''Screen'' : Parameters to change the brightness of AllSky Camera images.
-        *  ''Saturation Factor'' : Larger number makes higher contrasted images.
+        *  __Screen__ : Parameters to change the brightness of AllSky Camera images.
+        *  __Saturation Factor__ : Larger number makes higher contrasted images.
 
-*  ''Search Param.''
-    *  ''Standard'' : Change parameters for standard star search.
+*  __Search Param.__
+    *  __Standard__ : Change parameters for standard star search.
 ![Std_conf](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Std_conf.png)
 Change search parameters for __Standard__ command button in [[Main Target TAB>#x3c77041]] of Object List Window (Standard Locator/Rapid Rotator/Mid-IR Standard)
-        *  ''Sky Area'' : delta RA and delta Dec. from the target.
-    *  ''Database Query'' : Change search parameters for database query in [[Finding Chart Window>#j68a3fb1]].
+        *  __Sky Area__ : delta RA and delta Dec. from the target.
+    *  __Database Query__ : Change search parameters for database query in [[Finding Chart Window>#j68a3fb1]].
 
-*  ''Info''
-    *  ''About'' : About this program.
-    *  ''Help'' : Help for Main Window.
--- ''Properties'' : Open [[Properties Window>#ye50eee5]] to change the configuration of the program.  
+*  __Info__
+    *  __About__ : About this program.
+    *  __Help__ : Help for Main Window.
+-- __Properties__ : Open [[Properties Window>#ye50eee5]] to change the configuration of the program.  
 Changes will be saved in ~/.hskymon and will be also reflected form the next start up.
 
 ###  Commands [#k285e415]
 ![Main_Com](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Main_Com.png)
-*  ''Mode''
-    *  ''Current'' : Display objects in current time.
-    *  ''Set'' : Display objects in specified time.
-    *  ''SkyCheck'' : Display an animation of latest 20 All Sky Camera images to check the sky condition.
+*  __Mode__
+    *  __Current__ : Display objects in current time.
+    *  __Set__ : Display objects in specified time.
+    *  __SkyCheck__ : Display an animation of latest 20 All Sky Camera images to check the sky condition.
 
-*  ''Date'' : Date for Set mode.
+*  __Date__ : Date for Set mode.
 
-*  ''HST'' : Local time for Set mode (Area name changes with observatory configuration.)
+*  __HST__ : Local time for Set mode (Area name changes with observatory configuration.)
 
-*  ''ASC/TelStat''
-    *  ''All Sky Camera'' : Start to access to All Sky Camera (every 2 minutes in default).
-    *  ''Hide Objects unused in OPE file'' : Hide objects not used in GetObject in OPE files.
-    *  ''Hide Objects and Characters'' : Hide all objects and character in the skymonitor for quick check of the sky condition.
-    *  ''Telescope Status'' : Start to connect to the Gen2 status server to get the telescope status (every 3 seconds; only w/XMLRPC option).
+*  __ASC/TelStat__
+    *  __All Sky Camera__ : Start to access to All Sky Camera (every 2 minutes in default).
+    *  __Hide Objects unused in OPE file__ : Hide objects not used in GetObject in OPE files.
+    *  __Hide Objects and Characters__ : Hide all objects and character in the skymonitor for quick check of the sky condition.
+    *  __Telescope Status__ : Start to connect to the Gen2 status server to get the telescope status (every 3 seconds; only w/XMLRPC option).
 
-*  ''Action''
--- ''Set Date & Time'' : In Set mode : Calculate and draw positions in specified time.  
+*  __Action__
+-- __Set Date & Time__ : In Set mode : Calculate and draw positions in specified time.  
 In Current mode : Set the current date and time into __Date__ and __HST__ GUI.
-    *  ''Evening'' : (Set mode) Set the time to evening (sunset +24 min) of the specified date.
-    *  ''Rew'' : (Set mode) Start reverse animation.
--- ''FF'' : (Set mode) Start animation.  
+    *  __Evening__ : (Set mode) Set the time to evening (sunset +24 min) of the specified date.
+    *  __Rew__ : (Set mode) Start reverse animation.
+-- __FF__ : (Set mode) Start animation.  
 Click again to stop the animation.
-    *  ''Mornning'' : (Set mode) Set the time to morning (sunrise -24 min) of the specified date.
-- ''Sz.'' : Change the font size of object names.  
+    *  __Mornning__ : (Set mode) Set the time to morning (sunrise -24 min) of the specified date.
+- __Sz.__ : Change the font size of object names.  
 
 
 ##  Object List Window [#k971505e]
