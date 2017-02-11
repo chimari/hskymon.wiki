@@ -1,461 +1,484 @@
 # hskymon
 
-''hskymon''はGen2用のスカイモニタープログラムです。  
-開発はlinux (ubuntu) で、Gtk+2(2.8以降。ステータスサーバーと通信する場合はxmlrpc-cも)を使用しています。  
-Gen2以外の個人のPCでも動作可能であり、linux以外でもWindows((インストーラ形式のものはGtk+ライブラリを同梱していますので特に何も必要ではありません。))やMacOSX((XquartzなどのX環境を使用するか、Gtk+OSXなどのNativeなGtk+ライブラリを使用してコンパイルする必要がある。))などで動作させることができます。
+__hskymon__ is a telescope monitoring software for
+SUBARU Telescope. It can be useful for actual observation and
+also for obs preparation as a telescope simulator.  
+It is developed on a linux (ubuntu) system with Gtk+2.8 or later (and
+xmlrpc-c if you connect to the Gen2 status server).  
+You can use it on your PCs -- any UNIX, Microsoft Windows (binary with installer is available), and maybe MacOSX.
 
 #contents
 
-#  ダウンロード <a name="ダウンロード">
-*  最新版ソースはgithubからもダウンロードできます。
+#  Download [#a1aa4e3e]
+*  You can downlod the latest version via github.
 ```
 % git clone https://github.com/chimari/hskymon.git
 ```
-*  source code (UNIX/Windows共通) -- [[ver-2.8.10-20170201:http://hds.skr.jp/hskymon/hskymon-2.8.10-20170201.tar.gz]]
-*  Windws 32bit版 (64bitでも動作化、XP以降対応/望遠鏡のステータスはとれません) インストーラ形式 -- [[ver2.8.10:http://hds.skr.jp/hskymon/hskymon-2.8.10-win32-installer-en.EXE]]
-*  Windws 64bit版 (32bit版をすでに入れていた場合はアンインストールを先に行ってください。望遠鏡のステータスはとれません) インストーラ形式 -- [[ver2.8.10:http://hds.skr.jp/hskymon/hskymon-2.8.10-win64-installer-en.EXE]]
+*  source code (common for UNIX/Windows) -- [[ver-2.8.10-20170201:http://hds.skr.jp/hskymon/hskymon-2.8.10-20170201.tar.gz]]
+*  Windws 32bit ver. (maybe OK also in 64bit OS. WinXP or later / This version cannot connect  to the Gen2 status server.) with installer -- [[ver2.8.10:http://hds.skr.jp/hskymon/hskymon-2.8.10-win32-installer-en.EXE]]
+*  Windws 64bit ver. (If you've installed the 32bit ver. hskymon, please uninstall it  prior to the installation. / This version cannot connect  to the Gen2 status server.) with installer -- [[ver2.8.10:http://hds.skr.jp/hskymon/hskymon-2.8.10-win64-installer-en.EXE]]
 #br
-[[更新履歴:http://hds.skr.jp/hskymon/ChangeLog]]
+[[Change Log:http://hds.skr.jp/hskymon/ChangeLog]]
 
-#  インストール <a name="インストール"></a>
-###  sourceからのコンパイル (linux / MacOSX with Xquartz) [#s221fcb4]
-1.  sourceのtarを展開してディレクトリに移動
-1.  gitからダウロードする場合
+#  How to install [#s68b4abe]
+###  Compile from source (linux / MacOSX with Xquartz) [#j39f85c1]
+1.  extract the source tar ball and change directory.
+1.  If you download the source code via git
 ```
 % git clone https://github.com/chimari/hskymon.git
 ```
-でクローンを作成したのちに
+Then,
 ```
 % cd hskymon
+```
+```
 % touch configure configure.ac aclocal.m4 Makefile.am Makefile.in
 ```
-としてください(aclocal関連エラーを避けるため)。
+This is necessary to avoid errors on aclocal.
 + ''./configure''  
-もしくは ''./configure --with-xmlrpc'' (XMLRPCオプション : Gen2のステータスサーバーと通信する場合)  
-XMLRPCオプションを使用する場合は libxmlrpc-c-devel(名前はディストリビューションで微妙に違う)のパッケージが必要となります。  
-aclocalうんぬんでconfigureが蹴られる場合はかわりに ./autogen.sh を使ってください。
+or ''./configure --with-xmlrpc'' (XMLRPC option to connect with the Gen2 status server)  
+If you compile with the XMLRPC option, you need libxmlrpc-c-devel (or something like that in your distribution) package.  
+If you find some errors concerning aclocal etc. stop the configure script, please use ./autogen.sh instead of ./configure .
 1.  ''make''
 1.  ''sudo make install''
 
-###  Windowsでのインストーラの使用 <a name="Windowsでのインストーラの使用"></a>
-*  EXE形式のインストーラをダウンロードして実行するだけです。
-*  Windows版はXMLRPCオプションはオフになっています。
+###  Installation on Windows [#f760fd94]
+*  Just download and execute the installer (.EXE)
+*  Windows ver. of hskymon does not have XMLRPC option.
 
-###  Windowsでのmake <a name="Windowsでのmake"></a>
-*  msys + mingw + gtk for Win32 のシステムでコンパイルできます。
-*  msys上でsourceを展開して''makewin32.sh''を実行すると、~/dist/bin/の下に実行ファイルが作られます。
-###  (開発者メモ) msys2の環境構築 <a name="msys2の環境構築"></a>
-*  msys2のダウンロード
-[[こちら:http://sourceforge.net/projects/msys2/files/Base/]]から環境にあったものをダウンロードしてください。
-64BitOSならば64bit版を落としておきましょう。
-(64Bit→x86_64、32Bit→i686です)
-*  システム更新
+###  Compile on Windows with msys1.x (32bit; just a memo for developer) [#ob1f9d50]
+*  You can compile this program on the Windows system with msys + mingw + gtk for Win32.
+*  Extract the source tar-ball in your msys environment.
+Then, run __makewin32.sh__ to create hskymon.exe in ~/dist/bin/ .
+###  Making an environment with msys2 (just a memo for developer) [#f6e4e7a8]
+*  Download of msys2 from
+[[here:http://sourceforge.net/projects/msys2/files/Base/]]. You should use 64bit ver., if your system is 64bit OS
+(64Bit=x86_64, 32Bit=i686).
+*  Update msys2
 ```
 $ pacman -Suy
 ```
-*  最低限プログラムのインストール
+*  Installation of some programs
 ```
 $ pacman -S vim gcc git gcc-libs openssh make
+```
+```
 $ pacman -S mingw-w64-x86_64-toolchain
+```
+```
 $ pacman -S mingw-w64-x86_64-libxml2
+```
+```
 $ pacman -S mingw-w64-x86_64-gtk2
+```
+```
 $ pacman -S automake autoconf libtool openssl
 ```
 ```
-$ pacman -Ss (パッケージ名の一部) で検索
+  You can search packages with $ pacman -Ss (a part of package name) 
 ```
-*  gitでクローンしてmake
+*  Clone the source code via git
 ```
 % git clone https://github.com/chimari/hskymon.git
+```
+*  touch
+```
 % cd hskymon
+```
+```
 % touch configure configure.ac aclocal.m4 Makefile.am Makefile.in
 ```
-*  makewin32.shを編集して実行
+*  Edit makewin32.sh and execute
 ```
--m pentium3 は消す
-CFLAGS=-O3は-O2に。
+remove '-m pentium3'
 ```
-*  ここまでやるとmake は完了するが Segmentation Faultでまったく起動できない。
-*  ldd で見るとリンクされているファイルが少なく、どうもリンクがうまくいっていないような気が...。 msys-1.0の環境では問題なく動作する。
-*  gimpのパッケージを参考にしてdllをコピー。その他にlib/gdk-pixbuf-2.0/の下にあるloaderのdllが必要だった(ないと起動できるが画像の読み込みに失敗する)。
+```
+CFLAGS=-O3 --> -O2。
+```
 
-#  読み込むことができるファイル形式 <a name="ファイル形式"></a>
-天体リストは以下のものを読み込むことができます。
-###  OPEファイル <a name="OPEファイル"></a>
-SOSs/Gen2で使用するOPEファイルをそのまま読み込むことができます。
-*  標準星などを含むPRMファイルも自動で読み込まれます。また、手動で追加することもできます(メインウィンドウのメニュー→"File"→"Merge PRM")。
-*  Gen2で使う場合はIntegGUIでオープンしているOPEファイルをメインウィンドウのメニュー→"File"→"Sync OPE with IntegGUI"で同期することができます。
-###  CSV(カンマ区切り)リスト <a name="CSVリスト"></a>
-下の例のようにカンマ区切りのテキストファイルで
+#  File types for object list [#a51a684e]
+You can use the following types for your target list.
+###  OPE file [#zf1e27d6]
+You can use __OPE__ files for Subaru SOSs/Gen2.
+*  If OPE load some PRM file, in which stores standard stars, they are also automatically loaded. Or you can merge any PRM files manually ([[Menu>#a85b7c5b]] in Main Window-->"File"-->"Merge PRM").
+*  If you are using hskymon with XMLRPC option on Gen2 system, you can synchronizedly open OPE files opened in IntegGUI ([[Menu>#a85b7c5b]] in Main window-->"File"-->"Sync OPE with IntegGUI".
+###  CSV (camma separated) list [#scea59b3]
+You can also use __CSV list__ text files for your target list like
 ```
-天体名, RA(hhmmss.ss), Dec(ddmmss.ss), Equinox, 以下自由なコメント
+Object Name, RA(hhmmss.ss), Dec(ddmmss.ss), Equinox, Free comments
 ```
-とした天体リストも読み込むことができます。
-```
+. For example,
 	HD94028     ,105128.1 ,+201639.0 ,2000,  <comments>
 	BD+36 2165  ,111248.0 ,+354343.9 ,2000,  Mv=8.4  Fe/H=-2
 	HD97916     ,111554.2 ,+020512.1 ,2000,  Mv=10.2 Fe/H=-2
 	BD+51 1696  ,114635.2 ,+505254.7 ,2000   
 	BD-13 3442  ,114650.7 ,-140643.5 ,2000,
+```
           ....................................
 ```
-メインウィンドウのメニュー→"File"→"Open(Merge) CSV List"で読み込みます。
+Load CSV list files : [[Menu>#a85b7c5b]] in Main window-->"File"-->"Open(Merge) CSV List".
 
 
-#  簡単な使い方 & よくありそうな質問 <a name="FAQ"></a>
-###  OPEファイルを読み込みたい。 
-Gen2で使っている場合は、Main Windowのメニューで''File''→''Sync OPE w/IntegGUI''とすれば、IntegGUIでオープンしているファイルを読み込むことができます(複数可)。  
-Gen2以外でファイルを読み込む場合は同じくMain Windowのメニューで__File__→''Open OPE__、追加読み込みの場合は__Merge OPE''です。
+#  FAQ [#j846d350]
+###  How to read OPE files. [#k223aae4]
+In Gen2 system Gen2 : [[Menu>#a85b7c5b]] in Main Window-->''File''-->''Sync OPE w/IntegGUI'' to synchronize OPE files opened in IntegGUI.  
+Other environment : [[Menu>#a85b7c5b]] in Main Window-->__File__-->__Open OPE__ or __Merge OPE__ for additional OPE files.
 
-###  一つのOPEファイルに一つの天体しかかかれていないので、複数ロードするのがめんどくさい。
-こういう場合は上記のCSVファイルを作ってください。
-置く場所はOPEファイルと同じ場所でかまわないでしょう。
+###  It's annoying to load all OPE files in which only one object is contained (COMICS case?). [#qe96d5a9]
+In this case, you can prepare a CSV text for your target list and put it into the same directory where OPE files are stored.
 
-###  観測準備などで特定の時間の天体位置を調べたい。
-Main Window上部の''Mode''を''Current''から''Set''に変更してください。  
-さらに右側の__Date__と''HST__を指定し、__Action__の一番左側のボタン(__Set Date & Time'')を押すことで特定の日時の状態にすることができます。
-*  このSetモードでは''Action''の''Rew''/''FF''ボタンで逆/順送りのアニメができます(同じボタンを押せばアニメはストップします)。
-*  その両隣にある''Evening''/''Morning''ボタンは、指定した日時の夕方/明け方にジャンプします。
+###  I want to check positions of objects at a specific time and date. [#z78a78a6]
+You can change the mode in [[Main Window>#rda4dff8]] from ''Current'' to ''Set'' mode.  
+Then, specify __Date__ and __HST__ to be presented, and click the most left button in __Action__ (__Set Date & Time__) to display the celestial condition at the specific time and date.
+*  In this Set mode, you can use ''Rew''/''FF'' buttons in ''Action'' to show the backward/forward animation. The animation stop with the same button.
+*  ''Evening''/''Morning'' buttons set the time to the evening/morning on the specific date.
 
-###  全天カメラ(デフォルトはCFHT ASIVA 中間赤外)への接続
-''ASC/Telstat''部の''All Sky Camera''ボタン(左端)を押してください。  
-*  更新はデフォルトで2分に一回です。
-- デフォルトでは雲を強調するために近接二枚の画像の差分を表示します。  
-生画像を見たい場合はメニュー上 "AllSky-Cam"⇒"Show Diff. Image"のチェックを外してください。
-*  ''Mode''を''SkyCheck''にすると直近20枚のAll Sky Cameraデータをアニメーション表示します。空の変化を知りたい場合に使えます。
-*  空の状態を見るのに天体が邪魔な場合は''ASC/TelStat''部の''Hide Objects and Characters''ボタンを押してください。
+###  Connection to the AllSky Camera (default: CFHT ASIVA Mid-IR) [#cf93f434]
+Push ''All Sky Camera'' in ''ASC/TelStat'' of [[Main Window>#rda4dff8]].  
+*  The default update interval is 120 seconds.
+- The differential image between the latest two images is displayed to enhance the contrast of clouds in default.  
+If you want to see raw images of AllSky Camera, please check off "AllSky-Cam"-->"Show Diff. Image" in the [[menu>#a85b7c5b]].
+*  ''SkyCheck'' mode enables you to show the animation using the latest 20 frames of AllSky camera to check the recent sky condition.
+*  For quick sky check, you can hide all characters and objects in Sky Monitor with ''Hide Objects and Characters'' button in ''ASC/TelStat''.
 
-###  望遠鏡ステータスへの接続 (要XMLRPC)
-__ASC/TelStat__部の右端にある__Telescope Status__ボタン(すばるマーク)を押してください。
-*  ネットワークトラブルや、Gen2側のリセットなどでTimeoutすることがあります。この場合はMain Window右上にエラーメッセージが出ますので、''Telescope Status''ボタンを再度押してください。
+###  Connection to the telescope status server (only w/XMLRPC option) [#j4f0d4d5]
+Push __Telescope Status__ button (Subaru logo at the most right side) in __ASC/TelStat__.
+*  It can be stopped by network troubles or reset of Gen2 side. In such case, an error message will appear on the top-right corner of the Sky Monitor.
+Push again __Telescope Status__ button to recover.
 
-###  天体リストの表示
-Main Windowのメニューで__List__→''Object List''でObject List Windowがポップアップします。
+###  How to show the object list [#rae01bdd]
+Choose __List__-->__Object List__ in the [[menu>#a85b7c5b]] of Main Window to pop up Object List Window.
 
-###  天体の高度/Az/大気分散プロットの表示
-Object Listで表示したい天体をハイライトさせ、ウィンドウ下部にある__Plot__ボタンを押してください。
-*  Plot Windowではマウスのホイールを動かすことで表示時間の範囲(X軸)を変更することができます。
-*  この表示中心は MidNight/Current/Meridian から選択できます。
-
-
-###  天体のファインディングチャートの表示
-Object Listで天体をハイライトさせ、ウィンドウ下部にある__Finding Chart__ボタンを押します。
-*  チャートは外部サイト(SkyView, SDSSなど)にアクセスしてHTTP経由でダウンロードします。サイト側の負荷でアクセスが蹴られる場合がありますが、その場合はしばらく待ってリトライしてみてください。SDSSなどの画像がない天域では基本的に黒い画像が表示されると思います。
-*  Finding Chart Windowの''Image Source''部で、画像のソース/サイズ/表示レベルなどを変更できます。ここを変更した場合は同じく''Image Source''部の左端にある''Download & Redraw''ボタンを押して画像を取り直す必要があります。
-*  ''Instrument''部で表示させる装置を選択することができます。またポジションアングルの選択やFlip(左右反転)をさせることができます。ここを変更した場合は''Instrument''部左端にある''Redraw''ボタンを押します。Gen2に接続している場合は、現在望遠鏡で選択されている装置が自動的に選択されます(上書き可能)。
-
-###  天体をSIMBADで調べたい
-Object Listで調べたい天体をハイライトさせ、ウィンドウ下部の__SIMBAD__ボタンを押すとブラウザが起動して、天体の座標の__半径2arcmin__をSIMBADで調べた結果を表示します。
-*  Gen2ではあらかじめfirefoxを起動しておいた方がWindowサイズが変更できていいようです。
-
-###  全天カメラと星・月・太陽の位置が微妙にずれてるんですけど。
-全天カメラの魚眼レンズの曲率が変化しているため、天体位置のプロットとは(主にElevation方向に)ずれが生じます。
-なお、天体位置は一分間隔で更新されますが、位置計算には歳差も考慮していますので数秒角以内の精度が出ています。
+###  How to display the Elevation/Azimuth/Atmospheric Dispersion plot [#a4d9b3a7]
+Select an object in [[Main Target TAB>#x3c77041]] in Object List Window, then push __Plot__ button at the bottom.
+*  In [[Plot Window>#p7125302]], you can change the display range of X-axis with mouse wheel scroll.
+*  You can select the center of X-axis among MidNight/Current/Meridian.
 
 
-#  機能説明 (ver2.8.10準拠)<a name="機能説明"></a>
-##  Main Window <a name="Main Window"></a>
+###  How to show the finding chart of your target [#dd21dd6d]
+Select an object in [[Main Target TAB>#x3c77041]] in Object List Window, then push __Finding Chart__ button at the bottom.
+*  The finding chart image will be retrieved from the other sites (SkyView, SDSS etc.) via HTTP connection.
+In some cases,  network connection makes rhis function slow/heavy. 
+Please wait, retry, or try other source in such case. If there are no data at the specific sky area (e.g., SDSS), a simple black screen would appear. 
+*  You can change the source, size, display scale of the finding chart image in ''Image Source'' frame of [[Finding Chart Window>#j68a3fb1]].
+Please push __Download & Redraw__ button after changed parameters in this frame to retrieve the new image reflected your parameter changes.
+*  You can select an instrument for FOV of the chart in ''Instrument'' frame.
+The position angle and flip of the image can be also specified.
+After changed parameters in this frame, please push __Redraw__ button to reflect your change. 
+If you connected to the Gen2 status server, the current instrument on Gen2 system will be automatically selected.
+
+###  I'd like to check my object in SIMBAD or other database. [#c8960975]
+Please select a object in [[Main Target TAB>#x3c77041]] of Object List Window, then use ''Browse' command at the bottom of the window.
+The query result 2 arcmin around the target will be appeared in the browser.
+
+###  The positions of stars, moon, and sun are correct? They look to be shifted a little bit in Sky Monitor. [#x2d4cf8d]
+The fish-eye camera usually makes an image non-linear along the zenith angle.
+That's why such shits (along elevation direction mainly) happened among them.
+The positions of all objects are updated every minute considering their precession. Its precision is within a few seconds.
+
+#  All functions in hskymon (ver2.8.10) [#f9860b42]
+##  Main Window [#rda4dff8]
 #ref(hskymon_Main.png)
-###  メニュー <a name="メニュー"></a>
+###  Menu [#a85b7c5b]
 #ref(hskymon_Main_Menu.png)
 *  ''File''
--- ''Sync OPE w/IntegGUI'' : IntegGUIでオープンしているOPEファイルを同期する(要XMLRPC)  
-&color(red){読み込みができるOPEファイルは最大32個まで。天体数はトータルで2000天体まで。};
-    *  ''Open OPE'' : OPEファイルを開く
-    *  ''Merge OPE'' : OPEファイルを追加読み込みする
-    *  ''Reload OPE'' : 開いているOPEファイルのリロード
-    *  ''Merge PRM'' : PRMファイルを追加読み込みする
-    *  ''Open CSV List'' : カンマ区切りテキスト(CSV)リストを読み込む
-    *  ''Merge CSV List'' : CSVリストの追加読み込み
-    *  ''Quit'' : プログラムの終了
+-- ''Sync OPE w/IntegGUI'' : Synchronize OPE files which opened in IntegGUI (only w/XMLRPC option)  
+&color(red){Up to 32 OPE files; Max of object numbers in total is 2000.};
+    *  ''Open OPE'' : Open an OPE files in local system.
+    *  ''Merge OPE'' : Merge an OPE file in local system.
+    *  ''Reload OPE'' : Reload OPE files already opened.
+    *  ''Merge PRM'' : Merge PRM files manually.
+    *  ''Open CSV List'' : Open CSV text list in local system.
+    *  ''Merge CSV List'' : Merge CSV text list in local system.
+    *  ''Quit'' : Quit the program.
 
 *  ''List''
-    *  ''Object List'' : Object List Windowの表示
+    *  ''Object List'' : Open Object List Window.
 
 *  ''Update''
-    *  ''AzEl'' : 天体位置の再計算・描画(通常は一分間隔で自動アップデートしているので使わない)
+    *  ''AzEl'' : Recalculate and redraw positions of all objects (This is not necessary in usual operation, because they are updated every minute).
 
 *  ''AllSky-Cam''
--- ''Show Diff. Image'' : 全天カメラについて生画像を表示するか、差分画像を表示するかの切り替えを行う  
--- ''Diff. Parameters'' : 差分画像を作成するときのパラメータ(コントラスト、ベースおよびアベレージフィルタ)の変更。変更したあとは差分画像を作成し直す  
+    *  ''Show Diff. Image'' : ON/OFF of differential image for AllSky Camera.
+-- ''Diff. Parameters'' : Change parameters for creating differential images (contrast, base, averaging filters etc.). After changed parameters, new differential images will be created automatically.   
 #ref(hskymon_DiffImage.png)
-        *  ''Contrast'' : 差分画像を作成するときのコントラスト。大きくするほどコントラストが強調される。
-        *  ''Base'' : 差分画像のゼロ点のカウント 大きくする(最大255)ほど白くなる。
-        *  ''Filtering'' : ノイズ除去のため周辺3pixelまたは5pixelでの平均化をするか?
-    *  ''Diaplay Parameters'' : 全天カメラ画像の表示時のパラメータの変更(天体を見やすくするため、画像を白or黒くする、サチュレーションファクターを変更する)
+        *  ''Contrast'' : Contrast for differential images (Larger number create higher contrast).
+        *  ''Base'' : Zero point for differential images (Larger number create brighter image).
+        *  ''Filtering'' : Averaging filters for noise reduction.
+    *  ''Diaplay Parameters'' : Change display parameters for AllSky Camera (To make a good contrast with objects on the skymonitor, AllSky Camera images can be darken.).
 #ref(hskymon_DispAllSky.png)
-        *  ''Screen'' : 天体を表示しているときに自動的に画面を暗め、もしくは明るめにするときのパラメータ
-        *  ''Saturation Factor'' : 値を大きくすると表示画像(通常・差分とも)のコントラストを強制的に引き上げる
+        *  ''Screen'' : Parameters to change the brightness of AllSky Camera images.
+        *  ''Saturation Factor'' : Larger number makes higher contrasted images.
 
 *  ''Search Param.''
-    *  ''Standard'' : 標準星を検索するときのパラメータ設定。
+    *  ''Standard'' : Change parameters for standard star search.
 #ref(hskymon_Std_conf.png)
-[[こちら>#e9eef3d3]]の__Standard__でStandard Locator/Rapid Rotator/Mid-IR Standardでの検索を行うときの条件を決定する。
-        *  ''Sky Area'' : 検索を行う範囲。Standard Locator/Rapid Rotator/Mid-IR Standardの３つに共通で有効。
-    *  ''Database Query'' : ファインディングチャート内の天体をデータベース検索する際のパラメータ設定。詳しくは[[こちら>#z11a34b5]]を参照。
+Change search parameters for __Standard__ command button in [[Main Target TAB>#x3c77041]] of Object List Window (Standard Locator/Rapid Rotator/Mid-IR Standard)
+        *  ''Sky Area'' : delta RA and delta Dec. from the target.
+    *  ''Database Query'' : Change search parameters for database query in [[Finding Chart Window>#j68a3fb1]].
 
 *  ''Info''
-    *  ''About'' : このプログラムについて
-    *  ''Help'' : メインウィンドウのヘルプ
--- ''Properties'' : [[Properties Window>#m37c6adb]]を表示して設定を変更する。  
-ここで変更した設定は~/.hskymonファイルにセーブされ、起動時に自動的に読み込まれる。
+    *  ''About'' : About this program.
+    *  ''Help'' : Help for Main Window.
+-- ''Properties'' : Open [[Properties Window>#ye50eee5]] to change the configuration of the program.  
+Changes will be saved in ~/.hskymon and will be also reflected form the next start up.
 
-###  コマンド [#r0127029]
+###  Commands [#k285e415]
 #ref(hskymon_Main_Com.png)
 *  ''Mode''
-    *  ''Current'' : 現在(計算機時間で)の天体位置の表示
-    *  ''Set'' : 特定時間の天体位置の表示
-    *  ''SkyCheck'' : All Sky Cameraの最近20枚のデータをアニメーションして、空の変化を調べる
+    *  ''Current'' : Display objects in current time.
+    *  ''Set'' : Display objects in specified time.
+    *  ''SkyCheck'' : Display an animation of latest 20 All Sky Camera images to check the sky condition.
 
-*  ''Date'' : Setモードで指定したい日付
+*  ''Date'' : Date for Set mode.
 
-*  ''HST'' : Setモードで指定したい時間(ローカルタイム)
+*  ''HST'' : Local time for Set mode (Area name changes with observatory configuration.)
 
 *  ''ASC/TelStat''
-    *  ''All Sky Camera'' : All Sky Cameraへのアクセスを開始する(デフォルトは5分間隔)
-    *  ''Hide Objects unused in OPE file'' : OPEファイルでGetObjectに使われていない天体を隠す
-    *  ''Hide Objects and Characters'' : 天体と文字を隠す(空をクイックチェックしたいときなどに使用)
-    *  ''Telescope Status'' : Gen2のステータスサーバーに接続し望遠鏡の位置情報を取得する(3秒間隔) (要XMLRPC)
+    *  ''All Sky Camera'' : Start to access to All Sky Camera (every 2 minutes in default).
+    *  ''Hide Objects unused in OPE file'' : Hide objects not used in GetObject in OPE files.
+    *  ''Hide Objects and Characters'' : Hide all objects and character in the skymonitor for quick check of the sky condition.
+    *  ''Telescope Status'' : Start to connect to the Gen2 status server to get the telescope status (every 3 seconds; only w/XMLRPC option).
 
 *  ''Action''
--- ''Set Date & Time'' : Setモードで指定した時間の天体位置計算を実行する  
-Currentモードでこのボタンを押すと現在の時刻が__Date__および__HST__の項目にセットされる
-    *  ''Evening'' : Setモードで指定した日付の夕方(日没+24分)に時刻を設定する
-    *  ''Rew'' : Setモードで逆送りのアニメーションを行う
--- ''FF'' : Serモードで順送りのアニメーションを行う  
-これらのアニメーションは同じボタンを押すと停止する
-    *  ''Mornning'' : Setモードで指定した日付の明け方(日の出-24分)に時刻を設定する
+-- ''Set Date & Time'' : In Set mode : Calculate and draw positions in specified time.  
+In Current mode : Set the current date and time into __Date__ and __HST__ GUI.
+    *  ''Evening'' : (Set mode) Set the time to evening (sunset +24 min) of the specified date.
+    *  ''Rew'' : (Set mode) Start reverse animation.
+-- ''FF'' : (Set mode) Start animation.  
+Click again to stop the animation.
+    *  ''Mornning'' : (Set mode) Set the time to morning (sunrise -24 min) of the specified date.
+- ''Sz.'' : Change the font size of object names.  
 
-- ''Sz.'' : フォントサイズを変更する  
 
-
-##  Object List Window [#na1daae2]
-###  Main Target タブ [#v209e856]
+##  Object List Window [#k971505e]
+###  Main Target TAB [#x3c77041]
 #ref(hskymon_List.png)
-&color(red){[[Main Window>#w27f2766]]で天体をクリックするとこのタブのリストと連動して天体を選択することができる。};  
-どの項目をテーブルに表示させるかは、[[Properties>#m37c6adb]]で指定することができる。
-1.  チェックボタン : 天体をSky Monitor上に表示するかどうかのチェック
-+ ロックマーク : 望遠鏡が観測している(と思われる)天体をマークし、すばるロゴを表示する (要XMLRPC)  
-天体座標と現在望遠鏡の移動時間が2秒(1度角)以内でかついちばん近いものを"観測している"と判断してマークする  
-もちろん、導入時のオフセットやディザリング等で入力されている座標と実際に望遠鏡が向いている座標は微妙にことなるので必ずしも正確ではない
-1.  番号 : (OPEファイルの番号)-(OPEファイル内での通し番号)。 (Sort可)
-1.  ''Def.'' : OPEファイル内での定義名 (Sort可)。&color(red){デフォルトでは非表示なのでメニューの''Info''→''Properties''→''Obj.List''でチェックを入れる必要がある。};
-1.  ''Name'' : 天体名。OPEファイル毎に色分けされる (Sort可)
-1.  ''Az'' : Azimuth [deg] (Sort可)
-Azはウィンドウ下部にある__AzEl__の項で表示範囲(デフォルトは-180〜180)を変えることができる
-1.  ''El'' : Elevation [deg] (Sort可)
-1.  上昇/下降マーク : 天体の現在の移動の状態をしめす
-    *  青 : El > 60
-    *  緑 : 30 < El < 60
-    *  黄 : 15 < El < 30 (ADCの補償範囲外)
-    *  赤 : 0 < El < 15 (望遠鏡は向けられない) 
-    *  表示なし : El < 0
-1.  ''Max. El'' : 最大Elevation [deg] と北(N)を通過するか南(S)を通過するかの表示 (Sort可)。&color(red){デフォルトでは非表示なのでメニューの''Info''→''Properties''→''Obj.List''でチェックを入れる必要がある。};
-1.  ''Sec Z'' : 天体のAirmass (sec(z))。&color(red){デフォルトでは非表示なのでメニューの''Info''→''Properties''→''Obj.List''でチェックを入れる必要がある。};
-1.  ''HA'' : Hour Angle [hour] (Sort可)
-1.  ''Slew'' : 現在の望遠鏡の位置から移動にかかる時間 [min&sec] (Sort可/要XMLRPC)
-+ ''AD'' : 大気分散 [arcsec]  
-観測波長とガイド波長の間の大気分散による距離。それぞれの波長は[[Properties>#m37c6adb]]で指定できる(デフォルトは3500〜6500)
-+ ''Ang'' : 大気分散(天頂)方向に向けるためのPosition Angle [deg]  
-N=0deg, E=90degとした場合
-1.  ''H-PA'' : HDSをw/o ImRで使用したときの現在のPosition Angle [deg] &color(red){デフォルトでは非表示なのでメニューの''Info''→''Properties''→''Obj.List''でチェックを入れる必要がある。};
-1.  ''Moon'' : 月との離角 [deg]。&color(red){デフォルトでは非表示なのでメニューの''Info''→''Properties''→''Obj.List''でチェックを入れる必要がある。};
-1.  ''RA'' : 天体の赤経 [hhmmss.ss] (Sort可)
-1.  ''Dec'' : 天体の赤緯 [+ddmmss.ss] (Sort可)
-1.  ''Epoch'' : 座標分点 [year]
-1.  ''Note'' : コメント (CSVリストで読み込んだ場合のみに表示される)
+&color(red){The table in this TAB synchronize by clicking an object in [[Main Window>#rda4dff8]].};  
+The parameters shown in the table can be configured in [[Properties Window>#ye50eee5]].
+1.  Check mark : Only checked objects appear in Sky Monitor.
++ Lock mark : (Only w/XMLRPC option) The Subaru logo will appear here for the obeject at which telescope might be watching.  
+The locked object is selected when the distance between the object's coordinate and the current telescope position is less than 1 degree and the smallest among the object list.  
+Of course, the telescope offset and dithering offset is not counting here. This means that this lock mark is not perfect in all time.
+1.  Object Number : (OPE file number)-(Object number in OPE file). (Sortable)
+1.  ''Def.'' : Definition in OPE file (Sortable)。&color(red){Not displayed in default setting. Please change the configuration [[here>#mb9a6e12]].};
+1.  ''Name'' : Object names. Colored in each OPE file (Sortable)
+1.  ''Az'' : Azimuth [deg] (Sortable)
+Az display ramge can be changed in __AzEl__ at the bottom of this TAB (default: -180 to +180).
+1.  ''El'' : Elevation [deg] (Sortable)
+1.  Up/Down mark : Current status of the object mortion.
+    *  &color(blue){Blue}; : El > 60
+    *  &color(green){Green}; : 30 < El < 60
+    *  &color(orange){Yellow}; : 15 < El < 30 (out of ADC range)
+    *  &color(red){Red}; : 0 < El < 15 (out of Telescope range) 
+    *  not displayed : El < 0
+1.  ''Max. El'' : Max Elevation [deg] and telescope direction at meridian (N or S) (Sortable). &color(red){Not displayed in default setting. Please change the configuration [[here>#mb9a6e12]].};
+1.  ''Sec Z'' : Airmass (sec(z)). &color(red){Not displayed in default setting. Please change the configuration [[here>#mb9a6e12]].};
+1.  ''HA'' : Hour Angle [hour] (Sortable)
+1.  ''Slew'' : (Only w/XMLRPC option) Slewing time from the current telescope position [min&sec] (Sortable)
++ ''AD'' : Atmospheric Dispersion [arcsec]  
+The distabce between the observing and the guiding wavelengths. Each wavelength can be changed in [[Properties>#ndcbb0e7]] (default: 3500 and 6500).
+1.  ''Ang'' : Prallactic Angles [deg] (N=0deg, E=90deg)
+1.  ''H-PA'' : Position angle in HDS w/o ImR [deg] &color(red){Not displayed in default setting. Please change the configuration [[here>#mb9a6e12]].};
+1.  ''Moon'' : Separation from the moon [deg]. &color(red){Not displayed in default setting. Please change the configuration [[here>#mb9a6e12]].};
+1.  ''RA'' : Right Accession [hhmmss.ss] (Sortable)
+1.  ''Dec'' : Declination [+ddmmss.ss] (Sortable)
+1.  ''Epoch'' : Equinox [year]
+1.  ''Note'' : Free comments (only for CSV list)
 
-###  Main Target タブ下部のコマンドボタン [#e9eef3d3]
+###  Coomand buttons in Main Target TAB [#a72af6ae]
 #ref(hskymon_List_Com.png)
-テーブル上で天体を選択してからそれぞれのボタンを使用する。  
+These should be used after selected a target in the table.  
 
-*  ''Plot'' : [[天体の高度等のPlot Window>#m6e2b5a2]]を表示させる
-*  ''AD'' : [[大気分散視差(Atmospheric Dispersion)のチャート>#f2bd3cfb]]を表示させる
-*  ''Finding Chart'' : [[Finding Chart Window>#lbe2481e]]の表示
-*  ''Add'' : 天体の追加。SIMBADまたはNED上で天体名で検索をし、座標を得ることもできる。
+*  ''Plot'' : Display [[Plot Window>#p7125302]] (Elevation etc.).
+*  ''AD'' : Display [[Atmospheric Dispersion Chart>#h0da25cb]].
+*  ''Finding Chart'' : Display [[Finding Chart Window>#j68a3fb1]].
+*  ''Add'' : Add an object into the list. Its coordinate can be queried in SIMBAD or NED.
 #ref(hskymon_AddObj.png)
-*  ''Del'' : 天体の削除。
-*  ''Up'' : 天体をテーブル上でひとつ上に移動させる
-*  ''Down'' : 天体をテーブル上で一つ下に移動させる
+*  ''Del'' : Delete the object from the table.
+*  ''Up'' : Move the object upper side.
+*  ''Down'' : Move the object down side.
 
-*  ''AzEl'' : Azimuth表示の変更。変更したい場合は選択したのちに右側をリロードボタンを押す。
+*  ''AzEl'' : Change the Azimuth display range. Select one of the following, then push reload button.
     *  -270 : -270 < Az < +90
     *  Normal : -180 < Az < +180
     *  +270 : -90 < Az <+270
-*  リロードボタン : 天体位置のアップデート (普通は一分間隔でおこなっているので必要ない)
+*  Reload button : Update positions of objects (not necessary in usual operation, because the program automatically calculate them every minute).
 
-*  ''Browse'' : ブラウザを立ち上げ、各種Webサービスにアクセスする。アクセスできるサービスは以下の通り。これらのいずれかを選択して右側の''Go''ボタンを押す。
+*  ''Browse'' : Open web browser to access to the web data base sites. Select one of the following, the clock ''Go''.
     *  SIMBAD 
     *  NED
     *  SDSS (Data Release 8)
-    *  MAST (Mikulski Archive for Space Telescopes) : HSTなど中心の観測データベース 
-    *  MAST Portal : 上記のインタラクティブサイト
-    *  IRSA : NASA/UOAC Ubfrared Science Archive : IR中心の観測データベース
+    *  MAST (Mikulski Archive for Space Telescopes) : Observation database mainly for HST
+    *  MAST Portal : Interactive site of MAST
+    *  IRSA : NASA/IPAC Infrared Science Archive : Observation database mainly for Infrared
     *  Spitzer Archive
-    *  CASIS (Cornel Atlas of Spitzer/IRS Sources) : Spitzer/IRSの簡易解析済みスペクトル 
+    *  CASIS (Cornel Atlas of Spitzer/IRS Sources) : Spitzer/IRS quick reduced spectra 
 
-*  ''Standard'' : Main Tagetタブで選択した天体の周囲で標準星を探す。選択できるデータベースは以下の通り。これらのいずれかを選択して右側の''Search''ボタンを押す。結果は[[Standard タブ>#ue1eeae2]]に表示される。
-    *  Standard Locator : [[Main Target タブ>#v209e856]]で選択した天体の周囲で、指定した明るさの''UKIRT Faint Standards'', ''HIPPARCOS'', ''SAO'' の各カタログに含まれる天体を探す。
-    *  Rapid Rotator : [[Main Target タブ>#v209e856]]で選択した天体の周囲で、高速自転星を探す。
--- Mid-IR Standard : [[Main Target タブ>#v209e856]]で選択した天体の周囲で、指定したIRASフラックスを持つ天体を探す。  
-&color(red){上記３つはSIMBADにHTTP経由で検索をかける。};((テンポラリとして /tmp/database_fc.xmlというファイルが作られます))  
-以下はプログラム内部にデータベースを持つ。
-    *  ESO Opt/UV Standard : [[ESOのOptical and UV spectrophotometric standard:https://www.eso.org/sci/observing/tools/standards/spectra.html]]に記載されている天体を表示する。
-    *  IRAF 1D-std (spec16/50) : IRAFのonedspecのstandardのうちspec16とspec50に記載されている天体を表示する。
-    *  HST CALSPEC : [[HSTのCALSPEC:http://www.stsci.edu/hst/observatory/crds/calspec.html]]に記載されている天体を表示する。
-    *  HDS Efficiency : Subaru HDSの効率測定で使用するspectrophotometric standardを表示する。
+*  ''Standard'' : Search standard for the object selected in [[Main Target TAB>#x3c77041]]. Select one of the following database and click ''Search''. The result will be displayed in  [[Standard TAB>#z3d1dac7]].
+    *  Standard Locator : Query stars with specified magnitudes and spectral types in ''UKIRT Faint Standards'',  ''HIPPARCOS'', or ''SAO'' catalogs.
+    *  Rapid Rotator : Query rapid rotators with specified magnitudes and spectral types.
+-- Mid-IR Standard : Query stars with specified IRAS fluxes.  
+&color(red){Above 3 connect to SIMBAD to query the database.};((a temporary file, /tmp/database_fc.xml , will be created.))  
+The followings are the program own database.
+    *  ESO Opt/UV Standard : Display stars in [[ESO Optical and UV spectrophotometric standard:https://www.eso.org/sci/observing/tools/standards/spectra.html]].
+    *  IRAF 1D-std (spec16/50) : Display IRAF onedspec standards (spec16 and spec50).
+    *  HST CALSPEC : Display stars in [[HST CALSPEC:http://www.stsci.edu/hst/observatory/crds/calspec.html]].
+    *  HDS Efficiency : Display spectrophotometric standards for Subaru HDS efficiency measurement.
 
-###  Standard タブ [#ue1eeae2]
+###  Standard TAB [#z3d1dac7]
 #ref(hskymon_List_Std.png)
-[[Main Taget タブ>#v209e856]]のStandard Searchで検索した標準星のリストを表示する(&color(red){最大100天体まで};)。  
-見つかった標準星はメインウィンドウに
+The result of ''Standard Search'' in [[Main Target TAB>#x3c77041]] will be shown here (&color(red){Max 100 stars};).  
+The resultant standards are displayed in [[Main Window>#rda4dff8]]
 #ref(hskymon_Stdanime.gif)
-のようにピンク色のサークルで表示される。赤枠はリストで選択している標準星。結果をDist.(ターゲットからの距離[deg])でソートするとよい。
-*  ''Find Standard'' : 標準星の再検索。
-*  ''Display Standards in SkyMon'' : メインウィンドウへの標準星の表示ON/OFF。
-*  ''Browse'' : リストで選択した天体をSIMBADで検索しブラウザで表示する。
-*  ''OPE Def.'' : OPEファイル用の天体定義を作成。右端の''Copy to clipboard''でクリップボードにコピーしてエディタなどへ転記する。
+with pink circles (red ones are the selected standard in this TAB). The table may be sorted by Dist.(distance from the target [deg]).
+*  ''Find Standard'' : Re-query standards.
+*  ''Display Standards in SkyMon'' : ON/OFF of the display of standards in [[Main Window>#rda4dff8]].
+*  ''Browse'' : Browse the selected standard in SIMBAD using a web browser.
+*  ''OPE Def.'' : Create a definition for OPE file, Copy to clipboard with the button  on the right side to edit OPE files in a text editor.
 
-###  Finding Chart タブ [#va3a6d05]
+###  Finding Chart TAB [#e4c7cbd5]
 #ref(hskymon_List_FC.png)
-[[Finding Chart Window>#lbe2481e]]でデータベース検索した天体のリストを表示する(&color(red){最大500天体まで};)。  
-各ボタンは[[Standard タブ>#ue1eeae2]]でのそれらに準ずる。
+Display the objects list queried in [[Finding Chart Window>#j68a3fb1]] (&color(red){Max. 500 objects};).  
+Functions of each button in this TAB is almost same as ones in [[Standard TAB>#z3d1dac7]].
 
-##  Plot Window [#m6e2b5a2]
+##  Plot Window [#p7125302]
 #ref(hskymon_Plot.png)
-###  コマンド [#z11a34b5]
+###  Commands [#e7eff1e3]
 #ref(hskymon_Plot_Com.png)
-*  ''Parameter'' : 縦軸にプロットするパラメーター
-    *  ''Elevation'' : 天体の高度
-    *  ''Azimuth'' : 天体のAzimuth (-180〜180で表示)
-    *  ''Atmospheric Dispersion'' : 大気分散量と分散方向のPosition Angle
-    *  ''AD-PA vs El.'' : 大気分散方向のPosition Angleと天体高度の同時表示
-    *  ''Separation from the Moon'' : 月との離角と天体高度の表示
-    *  ''HDS PA w/o ImR'' : イメージローテータ(ImR)を仕様していない場合のNsOpt HDSでのスリットPosition Angleの表示
+*  ''Parameter'' : Parameter to be plotted in Y-axis.
+    *  ''Elevation'' : Elevation
+    *  ''Azimuth'' : Azimuth (-180 -- +180 deg)
+    *  ''Atmospheric Dispersion'' : Atmospheric dispersion and Parallactic angle.
+    *  ''AD-PA vs El.'' : Parallactic angle and Elevation.
+    *  ''Separation from the Moon'' : Separation from the moon and Elevation.
+    *  ''HDS PA w/o ImR'' : NsOpt HDS position angle w/o Image Rotator (ImR)
 *  ''Action''
-    *  ''Refresh'' : 再描画 (Currentモードでは一分間隔で更新されるので使う必要はない)
-    *  ''Quit'' : ウィンドウを閉じる
-    *  ''Save as PDF'' : プロットをPDFに保存する
-    *  ''Print Out'' : プロットを印刷する
--- ''Plot Moon'' : 月を表示する (天体高度のみ)  
-&color(red){月の軌道計算は時間がかかるので、多少動作が重くなる};。
+    *  ''Refresh'' : Redraw the plot (Automatic redraw in Current mode every minute)
+    *  ''Quit'' : Close this window.
+    *  ''Save as PDF'' : Save the plot to PDF.
+    *  ''Print Out'' : Print out the plot.
+-- ''Plot Moon'' : Display the moon elevation plot.  
+&color(red){Because the calculation of the moon position require some extent of CPU time, the refresh of the plot might go slow.};。
 *  ''Plot''
-    *  ''Single Object'' : Object List Windowで選択されている天体のみをプロット
-    *  ''Selected Objects'' : Object List のテーブルのチェックボタンでチェックされている天体のみを表示する
-    *  ''All Objects'' : 全天体をプロット
-*  ''Centered on'' : 表示(X軸)中心
-    *  ''MidNight'' : 深夜24時
-    *  ''Current'' : 現時間(を左端から1/4の位置に固定)
-    *  ''Meridian'' : 天体の南中時刻
+    *  ''Single Object'' : Plot only one object selected in [[Main Target TAB>#x3c77041]].
+    *  ''Selected Objects'' : Plot objects checked in [[Main Target TAB>#x3c77041]].
+    *  ''All Objects'' : Plot all objects.
+*  ''Centered on'' : Center of X-axis.
+    *  ''MidNight'' : Midnight (0h).
+    *  ''Current'' : Current time (fixed to 1/4 from the left.)
+    *  ''Meridian'' : Object's meridian time.
 
-###  ホイールスクロール [#q9369026]
-マウスのホイールを使って、X軸方向の表示を拡大・縮小させることができます。
+###  Mouse wheel scroll [#ucbcee7c]
+The X display range can be changed with the mouse scroll wheel.
 
-##  Finding Chart Window [#lbe2481e]
+##  Finding Chart Window [#j68a3fb1]
 #ref(hskymon_FCanime.gif)
-###  コマンド [#j9c0f46f]
-*  ''Image Source'' : &color(red){ここの枠内を変更した場合は次の''Download & Redraw''ボタンを押して画像を再取得する必要がある};
+###  Commands [#fe705b13]
+*  ''Image Source'' : &color(red){After changed parameters in this frame, please click ''Download & Redraw'' to retrieve the new finding chart image.};
 #ref(hskymon_FC_Source.png)
-    *  ''Download & Redraw'' : ファインディングチャート画像の再取得
--- ''Image Source'' : チャートに使う画像のsource  
-NASA SkyView, SDSS, ESO, StSciなどにHTTP経由でアクセスして画像を取得する((テンポラリとして /tmp/dss.html /tmp/dss.jpg 等のファイルが作られます))。
--- ''Size'' : 取得する領域一辺サイズ [arcmin]  
-指定できるのは正方形のみ。Instrumentを変更すると自動的にこの値は変更される。
-    *  ''Scale/Color'' : SkyViewへのアクセスでは、表示スケール(Linear/Log/Sqrt/HistEq/LogLog)と反転(''Inv'')を指定できる。
+    *  ''Download & Redraw'' : Download and redraw the finding chart image via HTTP.
+-- ''Image Source'' : The HTTP source for finding chart images.  
+NASA SkyView, SDSS, ESO, StSci etc. are available for the source. ((Temporary files -- /tmp/dss.html, /tmp/dss.jpg etc. -- will be created.))。
+-- ''Size'' : Size of the finding chart.[arcmin]  
+Only square image can be retrieved. After changed Instrument, the size will be automatically adjusted.
+    *  ''Scale/Color'' : Only with SkyView, you can choose the display scale (Linear/Log/Sqrt/HistEq/LogLog) and the inverse (''Inv'') of the finding chart image.
 
-*  ''Instrument'' : 観測装置のフィールドの描画。&color(red){この枠内を変更した場合は次の''Redraw''ボタンを押して再描画する必要がある};
+*  ''Instrument'' : Select the Subaru instrument to be drawn its FOV. &color(red){After changed parameters in this frame, please click ''Redraw'' to redraw the FOV of the instrument.};
 #ref(hskymon_FC_Instrument.png)
-    *  ''Redraw'' : 装置の再描画
-    *  ''Instrument'' : 観測装置の選択
-    *  ''Detail'' : 観測装置のディテールを表示するか否か
+    *  ''Redraw'' : Redraw the FOV of the instrument.
+    *  ''Instrument'' : Select the instrument.
+    *  ''Detail'' : ON/OFF of the detailed view of the FOV.
 -- ''PA'' : Position Angle [deg]  
-SupCamでは(zviewで見て)North is Up=90deg, East is up=0deg、HSCではNorth is Up=-90deg, West is up=0degとしている。  
-それ以外ではNorth is up=0deg, East is up=90deg
-    *  ''Flip'' : 画像を左右反転(鏡像)にする。
+SupCam : North is Up=90deg, East is up=0deg (on zview)  
+HSC : North is Up=-90deg, West is up=0deg (on zview)  
+Other : North is up=0deg, East is up=90deg
+    *  ''Flip'' : Flip (mirror) the finding chart.
 
-- ''SIMBAD'' or ''NED'' : 表示しているファインディングチャート内でSIMBADもしくはNEDでデータベース検索を行うことができる。  
-リストは最大500天体まで検索を行う。NEDの場合は特に膨大になる場合があるので、視野が広い場合は注意する((NEDでは検索範囲外から内向きにしか検索できないようである))。
+- ''SIMBAD'' or ''NED'' : Database query in SIMBAD or NED to identify objects in the finding chart.  
+Maximum object number is 500. Pay attention to the size of FOV. Especially in the case of NED, the number of the identified objects could be huge.((The queried result of NED can be sorted only from the outer edge to the center of the image.))。
 #ref(hskymon_FC_SIMBAD.png)
-    *  ''Query'' : データベース検索をHTTP経由で行う((テンポラリとして /tmp/database_fc.xmlというファイルが作られます))。
-    *  ''Disp'' : 検索結果のチャートへの表示のON/OFF。
-    *  ''Auto'' : チェックすると新たにファインディングチャート画像を検索するたびにデータベース検索も自動で行う。
-    *  ''Search Param.'' : データベース検索の設定ウィンドウを開く。どちらのデータベースを参照するか、検索条件などを変更できる。
+    *  ''Query'' : Database query via HTTP((A temporary file, /tmp/database_fc.xml, will be created.))。
+    *  ''Disp'' : ON/OFF of the display of the queried result on the finding chart.
+    *  ''Auto'' : ON/OFF of the Automatic database query after every new finding chart image retrieving.
+    *  ''Search Param.'' : Change parameters for database query. You can select the database and change parameters for them.
 #ref(hskymon_FCDB_conf.png)
--- SIMBADで検索を行った場合は天体の''固有運動''を表示できる。  
-&color(green){緑線と点};で表示したのが、2000年分点と観測日時(メインウィンドウのDateで表示した日時)の間の差異になる。  
-天体リスト[[Finding Chart タブ>#va3a6d05]]の__OPE Def.__で定義を作成した場合は、固有運動を考慮した座標(緑点の位置)が自動的に入る。
+-- ''Proper motions'' of each query object can be displayed when you queried on SIMBAD.  
+&color(green){The gree line and dot}; shows the proper motion from 2000 to the observing date (the date specified in [[Main Window>#rda4dff8]]).  
+__OPE Def.__ in [[Finding Chart TAB>#e4c7cbd5]] makes a definition considering the shift by proper motion (The green dot point in the image).
 #ref(hskymon_FC_ProperMotion.png)
-(画像はバーナード星)
+(The image shows the case of Barnard star.)
 
 *  ''Action''
 #ref(hskymon_FC_Action.png)
-    *  ''Save as PDF'' : チャートをPDFに保存する
-    *  ''Print Out'' : チャートを印刷する
-    *  ''Show Help'' : ファインディングチャートWindowに対するヘルプを表示する。
-    *  ''Quit'' : Finding Chart Windowを閉じる
+    *  ''Save as PDF'' : Save the char to PDF.
+    *  ''Print Out'' : Print out the chart.
+    *  ''Show Help'' : Display helps for Finding Chart Window.
+    *  ''Quit'' : Close this window.
 
-###  マウスクリック/スクロール [#ze101a37]
-    *  左クリック(データベース検索天体を表示しているとき) : 検索天体の選択。[[Finding Chart タブ>#va3a6d05]]と連動する。
-    *  中クリック : クリックした点を表示中心に移動。
-    *  右クリック : 二点間の距離を表示。(三点目でクリア)
-    *  ホイールスクロール : カーソル付近での画像の拡大 (5段階まで)。
-    *  ALT + ホイールスクロール :  中心を変えずに画像を拡大 (5段階まで)。
-    *  SHIFT + ホイールスクロール : 5度刻みでPAを回転。
-    *  CTRL + ホイールスクロール : 1度刻みでPAを回転。
+###  Mouse click and wheel scroll [#a58c6675]
+    *  Left click (only with queried objects display) : Select a queried object.
+    *  Center click : Move the clicked point to the center.
+    *  Right click : Show the distance between the clicked two points (the third click to clear the display).
+    *  Wheel scroll : 5-step magnification around the cursor.
+    *  ALT + Wheel scroll : 5-step magnification w/o moving the center.
+    *  SHIFT + Wheel scroll : Rotate the position angle with 5-degree step.
+    *  CTRL + Wheel scroll : Rotate the position angle with 1-degree step.
 
-##  AD Chart Window [#f2bd3cfb]
+##  AD Chart Window [#h0da25cb]
 #ref(hskymon_AD.png)
-現在の大気分散の模式図を表示する。
+Display of the Atmospheric Dispersion (AD) Chart.
 *  ''Action''
-    *  ''Quit'' : AD Chart Windowを閉じる
-    *  ''Redraw'' : 再描画(通常は一分間隔で自動更新される)
-*  ''Instrument'' : 下記を選択した上で、Position Angleおよび像の左右反転(Flip)の有無を選択する
-    *  ''ImR / InR'' : イメージローテータもしくはインストゥルメンタルローテータにより、Position Angleを固定できる場合
-    *  ''HDS (w/o ImR)'' : NsOpt HDSでイメージローテータを使用していない場合(Position Angleは自動計算される)
-    *  ''HDS (zeinth)'' : NsOpt HDSでイメージローテータをzenithモードで使用した場合(Position Angleは自動計算される)。必ず青い光が画面垂直上側にくる(はず)。
-- ''Wavelength'' : ターゲットとガイド星の波長 [&#197;]  
-波長の長い方が赤、短い側が青で自動的にプロットされる
-*  ''Seeing'' : プロットする星のシーイングサイズ [arcsec]
-*  ''Plot'' : プロットする範囲 [arcsec]
+    *  ''Quit'' : Close AD Chart Window.
+    *  ''Redraw'' : Redraw the chart (Automatic redraw every minute).
+*  ''Instrument'' : Select the following instrumental condition.
+    *  ''ImR / InR'' : The fixed position angle using Image Rotator or Instrumental Rotator.
+    *  ''HDS (w/o ImR)'' : NsOpt HDS w/o Image Rotator (The position angle automatically calculated every minute).
+    *  ''HDS (zeinth)'' : NsOpt HDS w/Image Rotator zenith mode (The position angle automatically calculated every minute). For UV observation.
+- ''Wavelength'' : Wavelengths for observation and guiding [&#197;].  
+The light with the long wavelength is displayed with &color(red){red};, and the shorter wavelength is displayed with &color(blue){blue};.
+*  ''Seeing'' : Seeing size of the star [arcsec].
+*  ''Plot'' : The size of the chart [arcsec].
 
-##  Properties Window [#m37c6adb]
-ここで変更する各種設定は__Save__した場合は~/.hskymonに保存され、次回起動時からも反映される。
+##  Properties Window [#ye50eee5]
+The setups will be stored in ~/.hskymon and reflected at the next start up.
 
-###  Observatory [#g8c0d788]
-観測所の設定。デフォルトはもちろん__すばる__だが、他の観測所にも流用できる。
+###  Observatory [#af0e1028]
+Setup for observatory condition. The default is of course __Subaru Telescope__.
+But, you can adopt this program to the other telescopes.
 #ref(hskymon_Prop_Observatory.png)
-*  世界各地の主な望遠鏡の位置があらかじめ登録されている他、マニュアルで新規の望遠鏡を指定することができる。
-*  すばるのslewing speed はAz/Elともに0.5 deg/sec。
-*  Pointing Analysisによる補正値は入力しなくてよい。
+*  Some of main telescopes in the world are registered and can be selected. Furthermore, you can add a new telescope manually.
+*  The slewing speed of the Subaru telescope is 0.5 deg/sec for both of Az. and El.
+*  Pointing Analysis Correction is not necessary in usual case.
 
-###  AllSky Camera [#va8571eb]
-全天カメラの設定。デフォルトはCFHTのASIVA (Mid-IR)。
+###  AllSky Camera [#n3b68d44]
+Configuration for AllSky Camera. The default is CFHT ASIVA (Mid-IR).
 #ref(hskymon_Prop_AllSky.png)
-*  これも各地のカメラを登録しているが、マニュアルで新規のカメラを登録することができる。
-*  その場合は天頂に相当するピクセル値、水平線までのの直径、North is Upにするときの回転角などを入力する必要がある。
-*  デフォルトの更新頻度は120secおき。
-*  デフォルトでは20枚の画像をオンメモリで処理し、temporary fileは残さない。
+*  Some of cameras in the world main telescopes are registered here.
+But, you can add a new camera.
+*  Specify X and Y pixel for the zenith, diameter to the horizon, rotation angle for the north is up in the image.
+*  The default update interval is 120 sec.
+*  20 downloaded images are stored on memory not using temporary files (except the latest one) in default.
 
-###  Atmospheric Dispersion [#m13e816a]
-大気分散を計算する際のパラメータ。
+###  Atmospheric Dispersion [#ndcbb0e7]
+Parameters for Atmoshperic Dispersion calculation.
 #ref(hskymon_Prop_AD.png)
 
-###  Object List [#uc53338a]
-天体リスト([[Main Target タブ>#v209e856]])の表示項目。
+###  Object List [#mb9a6e12]
+Display parameters for Object List ([[Main Target TAB>#x3c77041]]).
 #ref(hskymon_Prop_List.png)
 
-###  Telescope Status [#z6316031]
-Gen2に接続する際のステータスサーバの設定(要XMLRPC)。
+###  Telescope Status [#v2dc3905]
+Parameters for Gen2 status server Gen2 (only w/XMLRPC option)。
 #ref(hskymon_Prop_TelStat.png)
 
-###  Browsing [#y3e4fd30]
-ブラウザ関連の設定。
+###  Browsing [#f99fae7a]
+Paramters for Browsing and Network access.
 #ref(hskymon_Prop_Browsing.png)
-*  Windowsではブラウザを指定しなくてよい（システムデフォルトのブラウザを使う)。
-*  Finding ChartでSkyViewの任意の３つのバンドのイメージから擬似三色合成画像を作ることができる(SkyView RGB Composite)。
-その際の各色の設定をここで決めることができる。
+*  No browser setup in Windows（using the system default browser).
+*  Skyview RGB composite in Finding Chart can make faked color images using any 3-band image sources in SkyView.
+Its sources can be selected here.
 
-###  Color/Font [#xb508d1a]
-フォント・色の設定。
+###  Color/Font [#d7e809f2]
+Setups for colors and fonts used in [[Main Window>#rda4dff8]].
 #ref(hskymon_Prop_Color.png)
-*  メインウィンドウで表示する天体名の色・フォントの設定。
