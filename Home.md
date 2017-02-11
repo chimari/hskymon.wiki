@@ -178,7 +178,8 @@ The positions of all objects are updated every minute considering their precessi
 
 #  All functions in hskymon (ver2.8.10) [#f9860b42]
 ##  Main Window [#rda4dff8]
-#ref(hskymon_Main.png)
+
+![hskymon Main](http://hds.skr.jp/hskymon/pic/hskymon_Main.png)
 ###  Menu [#a85b7c5b]
 #ref(hskymon_Main_Menu.png)
 *  ''File''
