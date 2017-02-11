@@ -101,21 +101,32 @@ You can use the following types for your target list.
 You can use __OPE__ files for Subaru SOSs/Gen2.
 *  If OPE load some PRM file, in which stores standard stars, they are also automatically loaded. Or you can merge any PRM files manually ([[Menu>#a85b7c5b]] in Main Window-->"File"-->"Merge PRM").
 *  If you are using hskymon with XMLRPC option on Gen2 system, you can synchronizedly open OPE files opened in IntegGUI ([[Menu>#a85b7c5b]] in Main window-->"File"-->"Sync OPE with IntegGUI".
+
 ###  CSV (camma separated) list
-You can also use __CSV list__ text files for your target list like
-```
-Object Name, RA(hhmmss.ss), Dec(ddmmss.ss), Equinox, Free comments
-```
-. For example,
-```
+You can also use __CSV list__ text files for your target list like  
+    ```
+    Object Name, RA(hhmmss.ss), Dec(ddmmss.ss), Equinox, Free comments
+    ```  
+    . For example,  
+    ```
 	HD94028     ,105128.1 ,+201639.0 ,2000,  <comments>
+    ```  
+    ```
 	BD+36 2165  ,111248.0 ,+354343.9 ,2000,  Mv=8.4  Fe/H=-2
+    ```  
+    ```
 	HD97916     ,111554.2 ,+020512.1 ,2000,  Mv=10.2 Fe/H=-2
+    ```  
+    ```
 	BD+51 1696  ,114635.2 ,+505254.7 ,2000   
+    ```  
+    ```
 	BD-13 3442  ,114650.7 ,-140643.5 ,2000,
+    ```  
+    ```
           ....................................
-```
-Load CSV list files : [[Menu>#a85b7c5b]] in Main window-->"File"-->"Open(Merge) CSV List".
+    ```  
+    Load CSV list files : [[Menu>#a85b7c5b]] in Main window-->"File"-->"Open(Merge) CSV List".
 
 
 #  FAQ
