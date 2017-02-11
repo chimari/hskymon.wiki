@@ -191,7 +191,7 @@ The positions of all objects are updated every minute considering their precessi
 
 ![Main](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Main.png)
 ###  Menu [#a85b7c5b]
-![Main_Menu](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Main_Menu.png)
+![Main_Menu](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Main_Menu.png)  
 *  __File__
 -- __Sync OPE w/IntegGUI__ : Synchronize OPE files which opened in IntegGUI (only w/XMLRPC option)  
 &color(red){Up to 32 OPE files; Max of object numbers in total is 2000.};
@@ -211,20 +211,20 @@ The positions of all objects are updated every minute considering their precessi
 
 *  __AllSky-Cam__
     *  __Show Diff. Image__ : ON/OFF of differential image for AllSky Camera.
--- __Diff. Parameters__ : Change parameters for creating differential images (contrast, base, averaging filters etc.). After changed parameters, new differential images will be created automatically. 
+-- __Diff. Parameters__ : Change parameters for creating differential images (contrast, base, averaging filters etc.).  After changed parameters, new differential images will be created automatically.  
 ![DiffImage](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_DiffImage.png)  
         *  __Contrast__ : Contrast for differential images (Larger number create higher contrast).
         *  __Base__ : Zero point for differential images (Larger number create brighter image).
         *  __Filtering__ : Averaging filters for noise reduction.
-    *  __Diaplay Parameters__ : Change display parameters for AllSky Camera (To make a good contrast with objects on the skymonitor, AllSky Camera images can be darken.).
+    *  __Diaplay Parameters__ : Change display parameters for AllSky Camera (To make a good contrast with objects on the skymonitor, AllSky Camera images can be darken.).  
 ![DispAllSky](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_DispAllSky.png)
         *  __Screen__ : Parameters to change the brightness of AllSky Camera images.
         *  __Saturation Factor__ : Larger number makes higher contrasted images.
 
 *  __Search Param.__
-    *  __Standard__ : Change parameters for standard star search.
-![Std_conf](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Std_conf.png)
-Change search parameters for __Standard__ command button in [[Main Target TAB>#x3c77041]] of Object List Window (Standard Locator/Rapid Rotator/Mid-IR Standard)
+    *  __Standard__ : Change parameters for standard star search.  
+    ![Std_conf](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Std_conf.png)  
+    Change search parameters for __Standard__ command button in [[Main Target TAB>#x3c77041]] of Object List Window     (Standard Locator/Rapid Rotator/Mid-IR Standard)
         *  __Sky Area__ : delta RA and delta Dec. from the target.
     *  __Database Query__ : Change search parameters for database query in [[Finding Chart Window>#j68a3fb1]].
 
@@ -264,7 +264,7 @@ Click again to stop the animation.
 
 ##  Object List Window [#k971505e]
 ###  Main Target TAB [#x3c77041]
-![List](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_List.png)
+![List](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_List.png)  
 &color(red){The table in this TAB synchronize by clicking an object in [[Main Window>#rda4dff8]].};  
 The parameters shown in the table can be configured in [[Properties Window>#ye50eee5]].
 1.  Check mark : Only checked objects appear in Sky Monitor.
@@ -298,7 +298,7 @@ The distabce between the observing and the guiding wavelengths. Each wavelength 
 1.  __Note__ : Free comments (only for CSV list)
 
 ###  Coomand buttons in Main Target TAB [#a72af6ae]
-![List_Com](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_List_Com.png)
+![List_Com](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_List_Com.png)  
 These should be used after selected a target in the table.  
 
 *  __Plot__ : Display [[Plot Window>#p7125302]] (Elevation etc.).
@@ -338,10 +338,10 @@ The followings are the program own database.
     *  HDS Efficiency : Display spectrophotometric standards for Subaru HDS efficiency measurement.
 
 ###  Standard TAB [#z3d1dac7]
-![List_Std](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_List_Std.png)
+![List_Std](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_List_Std.png)  
 The result of __Standard Search__ in [[Main Target TAB>#x3c77041]] will be shown here (&color(red){Max 100 stars};).  
 The resultant standards are displayed in [[Main Window>#rda4dff8]]
-![Stdanime](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Stdanime.gif)
+![Stdanime](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Stdanime.gif)  
 with pink circles (red ones are the selected standard in this TAB). The table may be sorted by Dist.(distance from the target [deg]).
 *  __Find Standard__ : Re-query standards.
 *  __Display Standards in SkyMon__ : ON/OFF of the display of standards in [[Main Window>#rda4dff8]].
