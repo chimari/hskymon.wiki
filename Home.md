@@ -30,8 +30,6 @@ You can use it on your PCs -- any UNIX, Microsoft Windows (binary with installer
 Then,
 ```
 % cd hskymon
-```
-```
 % touch configure configure.ac aclocal.m4 Makefile.am Makefile.in
 ```
 This is necessary to avoid errors on aclocal.
@@ -61,20 +59,10 @@ $ pacman -Suy
 *  Installation of some programs
 ```
 $ pacman -S vim gcc git gcc-libs openssh make
-```
-```
 $ pacman -S mingw-w64-x86_64-toolchain
-```
-```
 $ pacman -S mingw-w64-x86_64-libxml2
-```
-```
 $ pacman -S mingw-w64-x86_64-gtk2
-```
-```
 $ pacman -S automake autoconf libtool openssl
-```
-```
   You can search packages with $ pacman -Ss (a part of package name) 
 ```
 *  Clone the source code via git
@@ -84,15 +72,11 @@ $ pacman -S automake autoconf libtool openssl
 *  touch
 ```
 % cd hskymon
-```
-```
 % touch configure configure.ac aclocal.m4 Makefile.am Makefile.in
 ```
 *  Edit makewin32.sh and execute
 ```
 remove '-m pentium3'
-```
-```
 CFLAGS=-O3 --> -O2。
 ```
 
@@ -108,12 +92,12 @@ You can also use __CSV list__ text files for your target list like
 Object Name, RA(hhmmss.ss), Dec(ddmmss.ss), Equinox, Free comments
 ```
 . For example,
+```
 	HD94028     ,105128.1 ,+201639.0 ,2000,  <comments>
 	BD+36 2165  ,111248.0 ,+354343.9 ,2000,  Mv=8.4  Fe/H=-2
 	HD97916     ,111554.2 ,+020512.1 ,2000,  Mv=10.2 Fe/H=-2
 	BD+51 1696  ,114635.2 ,+505254.7 ,2000   
 	BD-13 3442  ,114650.7 ,-140643.5 ,2000,
-```
           ....................................
 ```
 Load CSV list files : [[Menu>#a85b7c5b]] in Main window-->"File"-->"Open(Merge) CSV List".
