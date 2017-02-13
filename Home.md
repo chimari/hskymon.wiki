@@ -27,8 +27,7 @@ You can use it on your PCs -- any UNIX, Microsoft Windows (binary with installer
     Then,  
     ```
     % cd hskymon  
-    ```  
-    ```
+
     % touch configure configure.ac aclocal.m4 Makefile.am Makefile.in
     ```  
     This is necessary to avoid errors on aclocal.
@@ -54,22 +53,18 @@ Then, run __makewin32.sh__ to create hskymon.exe in ~/dist/bin/ .
 (64Bit=x86_64, 32Bit=i686).
 *  Update msys2  
     ```
-    $ pacman -Suy
+    $ pacman -Suy 
     ```
 *  Installation of some programs  
     ```
     $ pacman -S vim gcc git gcc-libs openssh make
-    ```  
-    ```
+
     $ pacman -S mingw-w64-x86_64-toolchain
-    ```  
-    ```
+
     $ pacman -S mingw-w64-x86_64-libxml2
-    ```  
-    ```
+
     $ pacman -S mingw-w64-x86_64-gtk2
-    ```  
-    ```
+
     $ pacman -S automake autoconf libtool openssl
     ```  
     You can search packages with  
@@ -78,20 +73,18 @@ Then, run __makewin32.sh__ to create hskymon.exe in ~/dist/bin/ .
     ```
 *  Clone the source code via git  
     ```
-    % git clone https://github.com/chimari/hskymon.git
+    % git clone https://github.com/chimari/hskymon.git  
     ```
 *  touch  
     ```
     % cd hskymon
-    ```  
-    ```
+
     % touch configure configure.ac aclocal.m4 Makefile.am Makefile.in
     ```
 *  Edit makewin32.sh and execute  
     ```
     remove '-m pentium3'
-    ```  
-    ```
+
     CFLAGS=-O3 --> -O2。
     ```
 
@@ -99,40 +92,33 @@ Then, run __makewin32.sh__ to create hskymon.exe in ~/dist/bin/ .
 You can use the following types for your target list.
 ###  OPE file
 You can use __OPE__ files for Subaru SOSs/Gen2.
-*  If OPE load some PRM file, in which stores standard stars, they are also automatically loaded. Or you can merge any PRM files manually ([[Menu>#a85b7c5b]] in Main Window-->"File"-->"Merge PRM").
-*  If you are using hskymon with XMLRPC option on Gen2 system, you can synchronizedly open OPE files opened in IntegGUI ([[Menu>#a85b7c5b]] in Main window-->"File"-->"Sync OPE with IntegGUI".
+*  If OPE load some PRM file, in which stores standard stars, they are also automatically loaded. Or you can merge any PRM files manually (`Menu in Main Window-->File-->Merge PRM`).
+*  If you are using hskymon with XMLRPC option on Gen2 system, you can synchronizedly open OPE files opened in IntegGUI (`Menu in Main window-->File-->Sync OPE with IntegGUI`.
 
 ###  CSV (camma separated) list
 You can also use __CSV list__ text files for your target list like  
     ```
-    Object Name, RA(hhmmss.ss), Dec(ddmmss.ss), Equinox, Free comments
-    ```  
+    Object Name, RA(hhmmss.ss), Dec(ddmmss.ss), Equinox, Free comments  
+    ```
     . For example,  
     ```
-	HD94028     ,105128.1 ,+201639.0 ,2000,  <comments>
-    ```  
-    ```
-	BD+36 2165  ,111248.0 ,+354343.9 ,2000,  Mv=8.4  Fe/H=-2
-    ```  
-    ```
-	HD97916     ,111554.2 ,+020512.1 ,2000,  Mv=10.2 Fe/H=-2
-    ```  
-    ```
-	BD+51 1696  ,114635.2 ,+505254.7 ,2000   
-    ```  
-    ```
+	HD94028     ,105128.1 ,+201639.0 ,2000,  <comments>  
+
+	BD+36 2165  ,111248.0 ,+354343.9 ,2000,  Mv=8.4  Fe/H=-2  
+
+	HD97916     ,111554.2 ,+020512.1 ,2000,  Mv=10.2 Fe/H=-2  
+
+	BD+51 1696  ,114635.2 ,+505254.7 ,2000,   
+
 	BD-13 3442  ,114650.7 ,-140643.5 ,2000,
-    ```  
     ```
-          ....................................
-    ```  
-    Load CSV list files : [[Menu>#a85b7c5b]] in Main window-->"File"-->"Open(Merge) CSV List".
+    Load CSV list files : `Menu in Main window-->File-->Open(Merge) CSV List`.
 
 
 #  FAQ
 ###  How to read OPE files.
-In Gen2 system Gen2 : [[Menu>#a85b7c5b]] in Main Window-->__File__-->__Sync OPE w/IntegGUI__ to synchronize OPE files opened in IntegGUI.  
-Other environment : [[Menu>#a85b7c5b]] in Main Window-->__File__-->__Open OPE__ or __Merge OPE__ for additional OPE files.
+In Gen2 system Gen2 : `Menu in Main Window-->File-->Sync OPE w/IntegGUI` to synchronize OPE files opened in IntegGUI.  
+Other environment : `Menu in Main Window-->File-->Open OPE` or __Merge OPE__ for additional OPE files.
 
 ###  It's annoying to load all OPE files in which only one object is contained (COMICS case?).
 In this case, you can prepare a CSV text for your target list and put it into the same directory where OPE files are stored.
