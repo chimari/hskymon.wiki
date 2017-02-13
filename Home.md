@@ -376,7 +376,7 @@ The X display range can be changed with the mouse scroll wheel.
     ![FC_source](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FC_Source.png)  
     *  __Download & Redraw__ : Download and redraw the finding chart image via HTTP.
     *  __Image Source__ : The HTTP source for finding chart images.  
-NASA SkyView, SDSS, ESO, StSci etc. are available for the source. ((Temporary files -- /tmp/dss.html, /tmp/dss.jpg etc. -- will be created.))。
+NASA SkyView, SDSS, ESO, StSci etc. are available for the source. Temporary files -- /tmp/dss.html, /tmp/dss.jpg etc. -- will be created.
     *  __Size__ : Size of the finding chart.[arcmin]  
 Only square image can be retrieved. After changed Instrument, the size will be automatically adjusted.
     *  __Scale/Color__ : Only with SkyView, you can choose the display scale (Linear/Log/Sqrt/HistEq/LogLog) and the inverse (__Inv__) of the finding chart image.
@@ -393,9 +393,9 @@ Other : North is up=0deg, East is up=90deg
     *  __Flip__ : Flip (mirror) the finding chart.
 
 - __SIMBAD__ or __NED__ : Database query in SIMBAD or NED to identify objects in the finding chart.  
-Maximum object number is 500. Pay attention to the size of FOV. Especially in the case of NED, the number of the identified objects could be huge.((The queried result of NED can be sorted only from the outer edge to the center of the image.)).  
+Maximum object number is 500. Pay attention to the size of FOV. Especially in the case of NED, the number of the identified objects could be huge. The queried result of NED can be sorted only from the outer edge to the center of the image.  
 ![FC_SIMBAD](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FC_SIMBAD.png)
-    *  __Query__ : Database query via HTTP((A temporary file, /tmp/database_fc.xml, will be created.))。
+    *  __Query__ : Database query via HTTP. A temporary file, /tmp/database_fc.xml, will be created.
     *  __Disp__ : ON/OFF of the display of the queried result on the finding chart.
     *  __Auto__ : ON/OFF of the Automatic database query after every new finding chart image retrieving.
     *  __Search Param.__ : Change parameters for database query. You can select the database and change parameters for them.  
