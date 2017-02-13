@@ -399,7 +399,7 @@ Maximum object number is 500. Pay attention to the size of FOV. Especially in th
     *  __Disp__ : ON/OFF of the display of the queried result on the finding chart.
     *  __Auto__ : ON/OFF of the Automatic database query after every new finding chart image retrieving.
     *  __Search Param.__ : Change parameters for database query. You can select the database and change parameters for them.  
-![FC_conf](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FC_conf.png)
+![FCDB_conf](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FCDB_conf.png)
 -- __Proper motions__ of each query object can be displayed when you queried on SIMBAD.  
 &color(green){The gree line and dot}; shows the proper motion from 2000 to the observing date (the date specified in [[Main Window>#rda4dff8]]).  
 __OPE Def.__ in [[Finding Chart TAB>#e4c7cbd5]] makes a definition considering the shift by proper motion (The green dot point in the image).  
