@@ -179,8 +179,8 @@ The positions of all objects are updated every minute considering their precessi
 ###  Menu
 ![Main_Menu](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Main_Menu.png)  
 *  __File__
--- __Sync OPE w/IntegGUI__ : Synchronize OPE files which opened in IntegGUI (only w/XMLRPC option)  
-&color(red){Up to 32 OPE files; Max of object numbers in total is 2000.};
+-- __Sync OPE w/IntegGUI__ : Synchronize OPE files which opened in IntegGUI (only w/XMLRPC option).  
+Up to 32 OPE files; Max of object numbers in total is 2000.
     *  __Open OPE__ : Open an OPE files in local system.
     *  __Merge OPE__ : Merge an OPE file in local system.
     *  __Reload OPE__ : Reload OPE files already opened.
@@ -251,33 +251,33 @@ Click again to stop the animation.
 ##  Object List Window
 ###  Main Target TAB
 ![List](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_List.png)  
-&color(red){The table in this TAB synchronize by clicking an object in Main Window.};  
+The table in this TAB synchronize by clicking an object in Main Window.  
 The parameters shown in the table can be configured in Properties Window.
 1.  Check mark : Only checked objects appear in Sky Monitor.
 + Lock mark : (Only w/XMLRPC option) The Subaru logo will appear here for the obeject at which telescope might be watching.  
 The locked object is selected when the distance between the object's coordinate and the current telescope position is less than 1 degree and the smallest among the object list.  
 Of course, the telescope offset and dithering offset is not counting here. This means that this lock mark is not perfect in all time.
 1.  Object Number : `OPE file number`-`Object number in OPE file`, *Sortable*
-1.  __Def.__ : Definition in OPE file, *Sortable*. &color(red){Not displayed in default setting. Please change the configuration in Properties Window.};
+1.  __Def.__ : Definition in OPE file, *Sortable*. Not displayed in default setting. Please change the configuration in Properties Window.
 1.  __Name__ : Object names. Colored in each OPE file, *Sortable*
 1.  __Az__ : Azimuth [deg], *Sortable*
 Az display ramge can be changed in __AzEl__ at the bottom of this TAB (default: -180 to +180).
 1.  __El__ : Elevation [deg], *Sortable*
 1.  Up/Down mark : Current status of the object mortion.
-    *  &color(blue){Blue}; : El > 60
-    *  &color(green){Green}; : 30 < El < 60
-    *  &color(orange){Yellow}; : 15 < El < 30 (out of ADC range)
-    *  &color(red){Red}; : 0 < El < 15 (out of Telescope range) 
+    *  Blue : El > 60
+    *  Green : 30 < El < 60
+    *  Yellow : 15 < El < 30 (out of ADC range)
+    *  Red : 0 < El < 15 (out of Telescope range) 
     *  not displayed : El < 0
-1.  __Max. El__ : Max Elevation [deg] and telescope direction at meridian (N or S), *Sortable*. &color(red){Not displayed in default setting. Please change the configuration in Properties Window.};
-1.  __Sec Z__ : Airmass (sec(z)). &color(red){Not displayed in default setting. Please change the configuration in Properties Window.};
+1.  __Max. El__ : Max Elevation [deg] and telescope direction at meridian (N or S), *Sortable*. Not displayed in default setting. Please change the configuration in Properties Window.
+1.  __Sec Z__ : Airmass (sec(z)). Not displayed in default setting. Please change the configuration in Properties Window.
 1.  __HA__ : Hour Angle [hour], *Sortable*
 1.  __Slew__ : (Only w/XMLRPC option) Slewing time from the current telescope position [min&sec], *Sortable*
 + __AD__ : Atmospheric Dispersion [arcsec]  
 The distabce between the observing and the guiding wavelengths. Each wavelength can be changed in Properties Window (default: 3500 and 6500).
 1.  __Ang__ : Prallactic Angles [deg], (N=0deg, E=90deg)
-1.  __H-PA__ : Position angle in HDS w/o ImR [deg] &color(red){Not displayed in default setting. Please change the configuration in Properties Window.};
-1.  __Moon__ : Separation from the moon [deg]. &color(red){Not displayed in default setting. Please change the configuration in Properties Window.};
+1.  __H-PA__ : Position angle in HDS w/o ImR [deg] Not displayed in default setting. Please change the configuration in Properties Window.
+1.  __Moon__ : Separation from the moon [deg]. Not displayed in default setting. Please change the configuration in Properties Window.
 1.  __RA__ : Right Accession `hhmmss.ss`, *Sortable*
 1.  __Dec__ : Declination `+ddmmss.ss`, *Sortable*
 1.  __Epoch__ : Equinox [year]
@@ -316,7 +316,7 @@ These should be used after selected a target in the table.
     *  Standard Locator : Query stars with specified magnitudes and spectral types in __UKIRT Faint Standards__,  __HIPPARCOS__, or __SAO__ catalogs.
     *  Rapid Rotator : Query rapid rotators with specified magnitudes and spectral types.
 -- Mid-IR Standard : Query stars with specified IRAS fluxes.  
-&color(red){Above 3 connect to SIMBAD to query the database.};((a temporary file, /tmp/database_fc.xml , will be created.))  
+Above 3 connect to SIMBAD to query the database. A temporary file, /tmp/database_fc.xml , will be created.  
 The followings are the program own database.
     *  ESO Opt/UV Standard : Display stars in [ESO Optical and UV spectrophotometric standard](https://www.eso.org/sci/observing/tools/standards/spectra.html).
     *  IRAF 1D-std (spec16/50) : Display IRAF onedspec standards (spec16 and spec50).
@@ -325,7 +325,7 @@ The followings are the program own database.
 
 ###  Standard TAB
 ![List_Std](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_List_Std.png)  
-The result of __Standard Search__ in Main Target TAB will be shown here (&color(red){Max 100 stars};).  
+The result of __Standard Search__ in Main Target TAB will be shown here (Max 100 stars).  
 The resultant standards are displayed in Main Window  
 ![Stdanime](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Stdanime.gif)  
 with pink circles (red ones are the selected standard in this TAB). The table may be sorted by Dist.(distance from the target [deg]).
@@ -336,7 +336,7 @@ with pink circles (red ones are the selected standard in this TAB). The table ma
 
 ###  Finding Chart TAB
 ![List_FC](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_List_FC.png)
-Display the objects list queried in Finding Chart Window (&color(red){Max. 500 objects};).  
+Display the objects list queried in Finding Chart Window (Max. 500 objects).  
 Functions of each button in this TAB is almost same as ones in Standard TAB.
 
 ##  Plot Window
@@ -356,7 +356,7 @@ Functions of each button in this TAB is almost same as ones in Standard TAB.
     *  __Save as PDF__ : Save the plot to PDF.
     *  __Print Out__ : Print out the plot.
 -- __Plot Moon__ : Display the moon elevation plot.  
-&color(red){Because the calculation of the moon position require some extent of CPU time, the refresh of the plot might go slow.};。
+Because the calculation of the moon position require some extent of CPU time, the refresh of the plot might go slow..
 *  __Plot__
     *  __Single Object__ : Plot only one object selected in Main Target TAB.
     *  __Selected Objects__ : Plot objects checked in Main Target TAB.
@@ -372,7 +372,7 @@ The X display range can be changed with the mouse scroll wheel.
 ##  Finding Chart Window
 ![FCanime](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FCanime.gif)
 ###  Commands
-*  __Image Source__ : &color(red){After changed parameters in this frame, please click __Download & Redraw__ to retrieve the new finding chart image.};  
+*  __Image Source__ : After changed parameters in this frame, please click __Download & Redraw__ to retrieve the new finding chart image.  
     ![FC_source](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FC_Source.png)  
     *  __Download & Redraw__ : Download and redraw the finding chart image via HTTP.
     *  __Image Source__ : The HTTP source for finding chart images.  
@@ -381,12 +381,12 @@ NASA SkyView, SDSS, ESO, StSci etc. are available for the source. ((Temporary fi
 Only square image can be retrieved. After changed Instrument, the size will be automatically adjusted.
     *  __Scale/Color__ : Only with SkyView, you can choose the display scale (Linear/Log/Sqrt/HistEq/LogLog) and the inverse (__Inv__) of the finding chart image.
 
-*  __Instrument__ : Select the Subaru instrument to be drawn its FOV. &color(red){After changed parameters in this frame, please click __Redraw__ to redraw the FOV of the instrument.};  
+*  __Instrument__ : Select the Subaru instrument to be drawn its FOV. After changed parameters in this frame, please click __Redraw__ to redraw the FOV of the instrument.  
 ![FC_Instrument](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FC_Instrument.png)
     *  __Redraw__ : Redraw the FOV of the instrument.
     *  __Instrument__ : Select the instrument.
     *  __Detail__ : ON/OFF of the detailed view of the FOV.
--- __PA__ : Position Angle [deg]  
+-- __PA__ : Position Angcle [deg]  
 SupCam : North is Up=90deg, East is up=0deg (on zview)  
 HSC : North is Up=-90deg, West is up=0deg (on zview)  
 Other : North is up=0deg, East is up=90deg
@@ -401,7 +401,7 @@ Maximum object number is 500. Pay attention to the size of FOV. Especially in th
     *  __Search Param.__ : Change parameters for database query. You can select the database and change parameters for them.  
 ![FCDB_conf](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FCDB_conf.png)  
 -- __Proper motions__ of each query object can be displayed when you queried on SIMBAD.  
-&color(green){The gree line and dot}; shows the proper motion from 2000 to the observing date (the date specified in Main Window>#rda4dff8]]).  
+The green line and dot show the proper motion from 2000 to the observing date (the date specified in Main Window).  
 __OPE Def.__ in Finding Chart TAB makes a definition considering the shift by proper motion (The green dot point in the image).  
     ![FC_ProperMotion](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_FC_ProperMotion.png)  
     (The image shows the case of Barnard star.)
@@ -433,7 +433,7 @@ Display of the Atmospheric Dispersion (AD) Chart.
     *  __HDS (w/o ImR)__ : NsOpt HDS w/o Image Rotator (The position angle automatically calculated every minute).
     *  __HDS (zeinth)__ : NsOpt HDS w/Image Rotator zenith mode (The position angle automatically calculated every minute). For UV observation.
 *  __Wavelength__ : Wavelengths for observation and guiding [&#197;].  
-The light with the long wavelength is displayed with &color(red){red};, and the shorter wavelength is displayed with &color(blue){blue};.
+The light with the long wavelength is displayed with red, and the shorter wavelength is displayed with blue.
 *  __Seeing__ : Seeing size of the star [arcsec].
 *  __Plot__ : The size of the chart [arcsec].
 
