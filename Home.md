@@ -18,7 +18,7 @@ You can use it on your PCs -- any UNIX, Microsoft Windows (binary with installer
 *  [Change Log](http://hds.skr.jp/hskymon/ChangeLog)
 
 #  How to install
-###  Compile from source (linux / MacOSX with Xquartz) [#j39f85c1]
+###  Compile from source (linux / MacOSX with Xquartz)
 1.  extract the source tar ball and change directory.
 1.  If you download the source code via git  
     ```
@@ -437,10 +437,10 @@ The light with the long wavelength is displayed with &color(red){red};, and the 
 *  __Seeing__ : Seeing size of the star [arcsec].
 *  __Plot__ : The size of the chart [arcsec].
 
-##  Properties Window [#ye50eee5]
+##  Properties Window
 The setups will be stored in ~/.hskymon and reflected at the next start up.
 
-###  Observatory [#af0e1028]
+###  Observatory
 Setup for observatory condition. The default is of course __Subaru Telescope__.
 But, you can adopt this program to the other telescopes.  
 ![Prop_Observatory](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Prop_Observatory.png)
@@ -448,7 +448,7 @@ But, you can adopt this program to the other telescopes.
 *  The slewing speed of the Subaru telescope is 0.5 deg/sec for both of Az. and El.
 *  Pointing Analysis Correction is not necessary in usual case.
 
-###  AllSky Camera [#n3b68d44]
+###  AllSky Camera
 Configuration for AllSky Camera. The default is CFHT ASIVA (Mid-IR).  
 ![Prop_AllSky](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Prop_AllSky.png)
 *  Some of cameras in the world main telescopes are registered here.
@@ -457,26 +457,26 @@ But, you can add a new camera.
 *  The default update interval is 120 sec.
 *  20 downloaded images are stored on memory not using temporary files (except the latest one) in default.
 
-###  Atmospheric Dispersion [#ndcbb0e7]
+###  Atmospheric Dispersion
 Parameters for Atmoshperic Dispersion calculation.  
 ![Prop_AD](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Prop_AD.png)
 
-###  Object List [#mb9a6e12]
-Display parameters for Object List ([[Main Target TAB>#x3c77041]]).  
+###  Object List
+Display parameters for Object List (Main Target TAB).  
 ![Prop_List](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Prop_List.png)
 
-###  Telescope Status [#v2dc3905]
+###  Telescope Status
 Parameters for Gen2 status server Gen2 (only w/XMLRPC option).  
 ![Prop_TelStat](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Prop_TelStat.png)
 
-###  Browsing [#f99fae7a]
+###  Browsing
 Paramters for Browsing and Network access.  
 ![Prop_Browsing](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Prop_Browsing.png)
 *  No browser setup in Windows（using the system default browser).
 *  Skyview RGB composite in Finding Chart can make faked color images using any 3-band image sources in SkyView.
 Its sources can be selected here.
 
-###  Color/Font [#d7e809f2]
-Setups for colors and fonts used in [[Main Window>#rda4dff8]].  
+###  Color/Font
+Setups for colors and fonts used in Main Window.  
 ![Prop_Color](http://rosegray.sakura.ne.jp/pic/hskymon/hskymon_Prop_Color.png)
 
