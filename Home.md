@@ -257,7 +257,7 @@ The parameters shown in the table can be configured in Properties Window.
 + Lock mark : (Only w/XMLRPC option) The Subaru logo will appear here for the obeject at which telescope might be watching.  
 The locked object is selected when the distance between the object's coordinate and the current telescope position is less than 1 degree and the smallest among the object list.  
 Of course, the telescope offset and dithering offset is not counting here. This means that this lock mark is not perfect in all time.
-1.  Object Number : (OPE file number)-(Object number in OPE file). (Sortable)
+1.  Object Number : `OPE file number`-`Object number in OPE file`. (Sortable)
 1.  __Def.__ : Definition in OPE file (Sortable)。&color(red){Not displayed in default setting. Please change the configuration in Properties Window.};
 1.  __Name__ : Object names. Colored in each OPE file (Sortable)
 1.  __Az__ : Azimuth [deg] (Sortable)
@@ -271,15 +271,15 @@ Az display ramge can be changed in __AzEl__ at the bottom of this TAB (default: 
     *  not displayed : El < 0
 1.  __Max. El__ : Max Elevation [deg] and telescope direction at meridian (N or S) (Sortable). &color(red){Not displayed in default setting. Please change the configuration in Properties Window.};
 1.  __Sec Z__ : Airmass (sec(z)). &color(red){Not displayed in default setting. Please change the configuration in Properties Window.};
-1.  __HA__ : Hour Angle [hour] (Sortable)
-1.  __Slew__ : (Only w/XMLRPC option) Slewing time from the current telescope position [min&sec] (Sortable)
+1.  __HA__ : Hour Angle [hour], (Sortable)
+1.  __Slew__ : (Only w/XMLRPC option) Slewing time from the current telescope position [min&sec], (Sortable)
 + __AD__ : Atmospheric Dispersion [arcsec]  
 The distabce between the observing and the guiding wavelengths. Each wavelength can be changed in Properties Window (default: 3500 and 6500).
-1.  __Ang__ : Prallactic Angles [deg] (N=0deg, E=90deg)
+1.  __Ang__ : Prallactic Angles [deg], (N=0deg, E=90deg)
 1.  __H-PA__ : Position angle in HDS w/o ImR [deg] &color(red){Not displayed in default setting. Please change the configuration in Properties Window.};
 1.  __Moon__ : Separation from the moon [deg]. &color(red){Not displayed in default setting. Please change the configuration in Properties Window.};
-1.  __RA__ : Right Accession [hhmmss.ss] (Sortable)
-1.  __Dec__ : Declination [+ddmmss.ss] (Sortable)
+1.  __RA__ : Right Accession `hhmmss.ss`, (Sortable)
+1.  __Dec__ : Declination `+ddmmss.ss`, (Sortable)
 1.  __Epoch__ : Equinox [year]
 1.  __Note__ : Free comments (only for CSV list)
 
