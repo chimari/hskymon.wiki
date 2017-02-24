@@ -15,7 +15,7 @@ You can use it on your PCs -- any UNIX, Microsoft Windows (binary with installer
 *  source code (common for UNIX/Windows) -- [ver-2.8.11-20170223](https://github.com/chimari/hskymon/archive/ver2.8.11.tar.gz)
 *  Windws 32bit ver. (maybe OK also in 64bit OS. WinXP or later / This version cannot connect  to the Gen2 status server.) with installer -- [ver2.8.11](https://github.com/chimari/hskymon/releases/download/ver2.8.11/hskymon-2.8.11-win32-installer-en.EXE)
 *  Windws 64bit ver. (Test release. If you've installed the 32bit ver. hskymon, please uninstall it  prior to the installation. / This version cannot connect  to the Gen2 status server.) with installer -- [ver2.8.10](http://hds.skr.jp/hskymon/hskymon-2.8.11-win64-installer-en.EXE)
-*  [Change Log](https://github.com/chimari/hskymon/blob/master/ChangeLogc)
+*  [Change Log](https://github.com/chimari/hskymon/blob/master/ChangeLog)
 
 #  How to install
 ###  Compile from source (linux / MacOSX with Xquartz)
