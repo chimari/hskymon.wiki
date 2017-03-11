@@ -41,7 +41,7 @@ or __./configure --with-xmlrpc__ (XMLRPC option to connect with the Gen2 status 
 ### Compile on MacOSX
 * tested on El Capitan (10.11)
 * Install Xcode (via AppStore)** Start up Xcode at once to agree its license issue, then install its additional application following the instruction.
-* Install [Xquartz](https://www.xquartz.org). It is, possibly, not necessary? I met some cases w/o Xquartz that donwloaded images (AllSky Camera and Finding Charts) are not displayed correctly w/o XQuartz.
+* Install [Xquartz](https://www.xquartz.org). It is, possibly, not necessary? I met some cases that donwloaded images (AllSky Camera and Finding Charts) are not displayed correctly w/o XQuartz.
 * Here, I just describe how to build hskymon on the OSX environment in which [HomeBrew](https://brew.sh/index_ja.html) is used as a package manager instead of fink.
 * (Move from fink to HomeBrew) If you are using fink,  
     ```
