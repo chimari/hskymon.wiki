@@ -88,28 +88,28 @@ Then,
 * Edit ''main.h'' in the source.~
 line 5  
     ```
-    #undef USE_OSX
+    #undef USE_OSX  
     ```  
 should be edited as  
     ```
-    #define USE_OSX
+    #define USE_OSX  
     ```  
 * configure  
     ```
-    $ ./configure
+    $ ./configure  
     ```  
 * make  
     ```
-    $ make
+    $ make  
     ```  
 * Install  
     ```
-    $ make install
+    $ make install  
     ```  
 The binary ''hskymon'' would be installed into /usr/local/bin . 
 It can be started up with  
     ```
-    $ hskymon
+    $ hskymon  
     ```  
 in your terminal.
 * In OSX, the displays of SkyMon, FC, Plot, and AD Chart would not follow the resize of their windows. Please use these windows in their default size.
