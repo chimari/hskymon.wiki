@@ -58,11 +58,17 @@ in your terminal to install HomeBrew.
 ** Install required packages to build via HomeBrew.  
     ```
     $ brew install gtk+
+
     $ brew unlink libxml2
+
     $ brew uninstall libxml2
+
     $ brew install --with-python libxml2
+
     $ brew link libxml2 --force
+
     $ brew install automake
+
     $ brew install --with-cocoa --srgb emacs
     ```  
 ** If you want to find some packages in HomeBrew, use  
@@ -76,6 +82,7 @@ in your terminal to install HomeBrew.
 Then,  
     ```
     $ cd hskymon
+
     $ touch configure configure.ac aclocal.m4 Makefile.am Makefile.in
     ```  
 * Edit ''main.h'' in the source.~
@@ -109,11 +116,13 @@ in your terminal.
 * If you have Gdk-Warning such as  
     ```
     Gtk-WARNING **: Attempting to set the permissions of `/Users/taji/.local/share/recently-used.xbel', 
+
     but failed: No such file or directory
     ```  
 Please make a directory.  
     ```
     $ mkdir /Users/taji/.local
+
     $ mkdir /Users/taji/.local/share
     ```
 
