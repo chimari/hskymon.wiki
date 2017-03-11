@@ -5,7 +5,7 @@ SUBARU Telescope. It can be useful for actual observation and
 also for obs preparation as a telescope simulator.  
 It is developed on a linux (ubuntu) system with Gtk+2.8 or later (and
 xmlrpc-c if you connect to the Gen2 status server).  
-You can use it on your PCs -- any UNIX, Microsoft Windows (binary with installer is available), and maybe MacOSX.
+You can use it on your PCs -- any UNIX, Microsoft Windows (binary with installer is available), and MacOSX.
 
 #  Download
 *  You can downlod the latest version via github.  
@@ -18,7 +18,7 @@ You can use it on your PCs -- any UNIX, Microsoft Windows (binary with installer
 *  [Change Log](https://github.com/chimari/hskymon/blob/master/ChangeLog)
 
 #  How to install
-###  Compile from source (linux / MacOSX with Xquartz)
+###  Compile from source (linux)
 1.  extract the source tar ball and change directory.
 1.  If you download the source code via git  
     ```
@@ -37,6 +37,57 @@ or __./configure --with-xmlrpc__ (XMLRPC option to connect with the Gen2 status 
     If you find some errors concerning aclocal etc. stop the configure script, please use ./autogen.sh instead of ./configure .
 1.  __make__
 1.  __sudo make install__
+
+*** Compile on MacOSX [#edcbb919]
+- tested on El Capitan (10.11)
+- Install Xcode (via AppStore)
+-- Start up Xcode at once to agree its license issue, then install its additional application following the instruction.
+- Install [[Xquartz:https://www.xquartz.org]]. &color(orange){It is, possibly, not necessary?};((I met some cases w/o Xquartz that donwloaded images (AllSky Camera and Finding Charts) are not displayed correctly w/o XQuartz.))
+- Here, I just describe how to build hskymon on the OSX environment in which [[HomeBrew:https://brew.sh/index_ja.html]] is used as a package manager instead of fink.
+-- Move from fink to HomeBrew
+--- If you are using fink,
+ sudo rm -rf /sw
+to remove fink files. If you are using MacPort, uninstall all ports.
+--- Use a script (found in the above HomeBrew page),
+ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+in your terminal to install HomeBrew.
+-- Install required packages to build via HomeBrew.
+ $ brew install gtk+
+ $ brew unlink libxml2
+ $ brew uninstall libxml2
+ $ brew install --with-python libxml2
+ $ brew link libxml2 --force
+ $ brew install automake
+ $ brew install --with-cocoa --srgb emacs
+-- If you want to find some packages in HomeBrew, use
+ $ brew search (keyword)
+- Copy the latest source code of hskymon via git. 
+ $ git clone https://github.com/chimari/hskymon.git
+Then,
+ $ cd hskymon
+ $ touch configure configure.ac aclocal.m4 Makefile.am Makefile.in
+- Edit ''main.h'' in the source.~
+line 5
+ #undef USE_OSX
+should be edited as
+ #define USE_OSX
+- configure
+ $ ./configure
+- make
+ $ make
+- Install
+ $ make install
+The binary ''hskymon'' would be installed into /usr/local/bin . 
+It can be started up with
+ $ hskymon
+in your terminal.
+- In OSX, the displays of SkyMon, FC, Plot, and AD Chart would not follow the resize of their windows. Please use these windows in their default size.
+- If you have Gdk-Warning such as
+ Gtk-WARNING **: Attempting to set the permissions of `/Users/taji/.local/share/recently-used.xbel', 
+ but failed: No such file or directory
+Please make a directory.
+ $ mkdir /Users/taji/.local
+ $ mkdir /Users/taji/.local/share
 
 ###  Installation on Windows
 *  Just download and execute the installer (.EXE)
