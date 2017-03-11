@@ -45,12 +45,12 @@ or __./configure --with-xmlrpc__ (XMLRPC option to connect with the Gen2 status 
 * Install [Xquartz](https://www.xquartz.org). It is, possibly, not necessary? I met some cases w/o Xquartz that donwloaded images (AllSky Camera and Finding Charts) are not displayed correctly w/o XQuartz.
 * Here, I just describe how to build hskymon on the OSX environment in which [HomeBrew](https://brew.sh/index_ja.html) is used as a package manager instead of fink.
 ** Move from fink to HomeBrew
-*** If you are using fink,  
+** If you are using fink,  
     ```
     $ sudo rm -rf /sw
     ```  
 to remove fink files. If you are using MacPort, uninstall all ports.
-*** Use a script (found in the above HomeBrew page),  
+** Use a script (found in the above HomeBrew page),  
     ```
     /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
     ```  
