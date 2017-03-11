@@ -48,12 +48,12 @@ or __./configure --with-xmlrpc__ (XMLRPC option to connect with the Gen2 status 
 *** If you are using fink,  
     ```
     $ sudo rm -rf /sw
-    ```
+    ```  
 to remove fink files. If you are using MacPort, uninstall all ports.
 *** Use a script (found in the above HomeBrew page),  
     ```
     /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-    ```
+    ```  
 in your terminal to install HomeBrew.
 ** Install required packages to build via HomeBrew.  
     ```
@@ -64,53 +64,53 @@ in your terminal to install HomeBrew.
     $ brew link libxml2 --force
     $ brew install automake
     $ brew install --with-cocoa --srgb emacs
-    ```
+    ```  
 ** If you want to find some packages in HomeBrew, use  
     ```
     $ brew search (keyword)
-    ```
+    ```  
 * Copy the latest source code of hskymon via git.  
     ```
     $ git clone https://github.com/chimari/hskymon.git
-    ```
+    ```  
 Then,  
     ```
     $ cd hskymon
     $ touch configure configure.ac aclocal.m4 Makefile.am Makefile.in
-    ```
+    ```  
 * Edit ''main.h'' in the source.~
 line 5  
     ```
     #undef USE_OSX
-    ```
+    ```  
 should be edited as  
     ```
     #define USE_OSX
-    ```
+    ```  
 * configure  
     ```
     $ ./configure
-    ```
+    ```  
 * make  
     ```
     $ make
-    ```
+    ```  
 * Install  
     ```
     $ make install
-    ```
+    ```  
 The binary ''hskymon'' would be installed into /usr/local/bin . 
 It can be started up with  
     ```
     $ hskymon
-    ```
+    ```  
 in your terminal.
 * In OSX, the displays of SkyMon, FC, Plot, and AD Chart would not follow the resize of their windows. Please use these windows in their default size.
 * If you have Gdk-Warning such as  
     ```
     Gtk-WARNING **: Attempting to set the permissions of `/Users/taji/.local/share/recently-used.xbel', 
     but failed: No such file or directory
-    ```
+    ```  
 Please make a directory.  
     ```
     $ mkdir /Users/taji/.local
